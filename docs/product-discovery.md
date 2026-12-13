@@ -17,6 +17,8 @@ Use `grill-with-docs`, `grilling` and `domain-modeling`. Work in rounds of 2–3
 
 - [001 — JCM Liquid Glass Components](references/001-jcm-liquid-glass-components.md): selected optical refraction and live material tuning reference only. Component designs remain unapproved; dock/sidebar disliked, toolbar needs separate review.
 
+- [002 — Prabin Pebam catalog coverage](references/002-prabinpebam-catalog-coverage.md): comprehensive catalog and individual previews only; candidate inventory for review. Explicitly reject source styling, optics and component behavior.
+
 ## Open topics
 
 - Incoming reference materials and existing implementation inventory.
