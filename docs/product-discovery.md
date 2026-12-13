@@ -49,3 +49,7 @@ No framework, visual implementation, component approval, license for project cod
 ## Visual recovery v0.3.0
 
 User rejected v0.2.1 visual quality. Approved Recommended Apps main screen/iOS collection are the primary visual source; Kube Switch and Slider are explicit high-priority geometry and interaction targets. See [visual audit](audits/visual-recovery-v0.3.0.md) for all 19 screens, corrections and test boundaries. No new component acceptance assumed.
+
+## Optical recovery v0.4.0
+
+[Browser/source audit](audits/reference-fidelity-v0.4.0.md) records exact original JCM and Archisvaze SVG map recovery, measured independent Kube reconstruction, original Recommended close/contact code and remaining gaps. Issue #2 remains open; #1 stays user acceptance.

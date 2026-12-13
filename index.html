@@ -316,20 +316,223 @@ button:is(:hover,:focus-visible) .ios-close-art .ios-close-orbit,button:is(:hove
 @media(prefers-reduced-motion:reduce){.toc[open] .toc-list button,.window .fracture *,.ios-close-art *{animation:none!important;transition:none!important}}
 
 [hidden]{display:none!important}.window-row[aria-pressed=true]{border-color:#dbe5f366;background:linear-gradient(145deg,#e1e9fa25,#ffffff08)}.window-row>svg{flex-shrink:0}.hero-art{outline-offset:7px}.hero-art[data-logo-event]{filter:drop-shadow(0 10px 24px #a8c5f32b)}.mode-calm .hero-art *{animation:none!important}.theme-light .stage .glass{color:#e7e9ef}.theme-light .stage .glass-select{color:#e7e9ef;background:linear-gradient(145deg,#ffffff14,#ffffff06)!important}.theme-light .stage .chip{color:#e7e9ef}.theme-light .stage .solid{color:#e7e9ef}.theme-light .stage .glass-popover{color:#e7e9ef}
-</style></head><body class="catalog-page">
+
+/* Reference optical presets and original iOS close lifecycle */
+#lab .demo-controls{max-height:42%;overflow:auto;align-content:start;bottom:40px;padding:4px}.demo-controls label{font-size:10px;gap:4px}.demo-controls input[type=range]{width:65px}.demo-controls output{font-size:10px;min-width:24px}.lab-compare{position:absolute;top:15px;left:15px;right:15px;z-index:4;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.lab-compare a{font-size:11px}.lens{top:36%;width:174px;height:174px}.lens[data-renderer=jcm]{background:rgba(255,255,255,var(--lab-tint,.08));box-shadow:inset 0 1px 1px rgb(255 255 255 / var(--lab-rim,.6)),0 12px 27px #0005}.lens[data-renderer=arch]{background:rgba(255,255,255,var(--lab-tint,.06));box-shadow:inset 0 0 var(--lab-shadow,20px) -5px #fff5,0 4px var(--lab-outer,24px) #0005}.lens[data-renderer=kube]{background:#ffffff03}.switch .thumb,.slider-thumb{background:#d3d5da}.theme-light .switch .thumb,.theme-light .slider-thumb,.reference-palette .switch .thumb,.reference-palette .slider-thumb{background:#fff}.slider-fill{background:#426eac}.theme-light .slider-fill,.reference-palette .slider-fill{background:#0377f7}.switch[aria-checked=true]{background:#438c51}.theme-light .switch[aria-checked=true],.reference-palette .switch[aria-checked=true]{background:rgba(59,191,78,.93333)}.search-wrap,.search-wrap:focus-within,.search-wrap.expanded{width:min(420px,95%);height:56px;border-radius:28px;transform:scale(.8);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:visible}.search-wrap:is(:focus-within,.expanded,:hover){transform:scale(1)}.search-wrap input{opacity:1}.search-wrap:not(.expanded):not(:focus-within) #search-clear{visibility:hidden}.window .collection-close,.toc .collection-close{position:relative;overflow:visible!important}.toc .collection-close{position:absolute!important}.collection-close .ios-close-art{width:36px!important;height:36px!important}.collection-close .ios-glass-fracture{max-width:none!important;width:390px!important;height:388px!important;pointer-events:none}.collection-close .ios-close-fragments{opacity:0}.collection-dialog.ios-closing .ios-close-fragments{opacity:1}.collection-dialog .ios-close-cross{transform-origin:18px 18px;transform-box:view-box}.collection-dialog.ios-closing .ios-close-fragments>*{animation:close-fragment .3s ease-out var(--lag,0ms) both}.collection-dialog .ios-glass-fracture .glass-crack{stroke-opacity:1;opacity:1}.collection-dialog:not(.ios-closing) .ios-glass-fracture .crack-impact{stroke-dashoffset:1}.mode-calm .ios-glass-fracture,.quality-low .ios-glass-fracture{display:none!important}.mode-calm .collection-close *,.quality-low .collection-close *{animation:none!important}.glass-popover .glass{background:#ffffff0b}.lab-compare .chip{min-height:30px;padding:5px 9px}.lab-compare label{font-size:11px}.lab-compare select{background:#191c22;border:1px solid #fff4;border-radius:9px;padding:4px}.layer-panel .scene{height:175px}
+
+/* The crack SVG lives on the glass, beyond the close glyph, without capturing input. */
+.catalog-page .collection-dialog[data-platform="ios"] .collection-header{z-index:3}
+.catalog-page .collection-dialog[data-platform="ios"] .collection-close{overflow:visible}
+.collection-dialog[data-platform="ios"] .collection-close .ios-glass-fracture{
+  position:absolute;left:calc(50% - 300px);top:calc(50% - 88px);width:390px;height:388px;
+  max-width:none;overflow:visible;pointer-events:none;fill:none;stroke:none;filter:none;
+}
+.collection-dialog[data-platform="ios"] .collection-close .ios-close-art{position:relative;z-index:1}
+.ios-glass-fracture .glass-crack{
+  fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;
+  stroke-width:.9;filter:drop-shadow(.65px 1px .4px #000b);
+  transition:stroke-dashoffset .42s cubic-bezier(.5,0,.2,1) calc(.2s - var(--lag,0s)),stroke-opacity .38s ease-out;
+}
+.ios-glass-fracture .crack-branch{stroke-width:.65;transition-duration:.29s;transition-delay:0s}
+.ios-glass-fracture .crack-impact{stroke-width:1;transition:none}
+.ios-glass-fracture .glass-hover-chips>*{
+  stroke:none;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.35);
+  transition:transform .35s cubic-bezier(.4,0,.2,1),opacity .26s;
+}
+@media(hover:hover){
+  .collection-dialog[data-platform="ios"]:not(.ios-closing) .collection-close.ios-close-striking .glass-hover-chips>*{
+    opacity:var(--chip-opacity,.7);transform:translate(var(--dx),var(--dy)) scale(1);transition-delay:var(--lag,0s)
+  }
+}
+.collection-dialog[data-platform="ios"].ios-closing .ios-glass-fracture .glass-crack{
+  stroke-dashoffset:0;transition:stroke-dashoffset .105s cubic-bezier(.12,.75,.2,1) var(--lag,0s);
+}
+.collection-dialog[data-platform="ios"].ios-closing .glass-hover-chips>*{
+  animation:ios-glass-chip-out .23s ease-out both;
+}
+@keyframes ios-glass-chip-out{0%{opacity:var(--chip-burst-opacity,0);transform:var(--chip-burst-from,scale(.35))}100%{opacity:0;transform:translate(calc(var(--dx)*2.1),calc(var(--dy)*2.1)) scale(.5)}}
+.catalog-page .collection-dialog[data-platform="ios"].ios-closing{animation:ios-modal-out .34s cubic-bezier(.35,0,.8,1) both}
+@keyframes ios-modal-out{0%,42%{opacity:1;transform:none}100%{opacity:0;transform:translateY(4px) scale(.985)}}
+@media(max-width:620px){
+  .collection-dialog[data-platform="ios"] .collection-close .ios-glass-fracture{transform:scale(.78);transform-origin:300px 88px}
+}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-transparency:reduce){
+  .collection-dialog[data-platform="ios"] .collection-close .ios-glass-fracture{display:none}
+}
+
+
+/* One two-strike sequence per pointer entry, followed by restrained living glass.
+   Both waves and crack growth share the same 1.56s timeline. */
+.ios-close-art .ios-close-pressure{opacity:0;transform-origin:18px 18px;transform-box:view-box;pointer-events:none}
+.ios-close-art .ios-close-pressure circle{stroke-width:1.25}
+.collection-dialog[data-platform="ios"]:not(.ios-closing) .collection-close.ios-close-striking:not(:active) .ios-close-cross{
+  animation:ios-cross-strike 1.56s ease-in-out both,ios-cross-stress 2.85s ease-in-out 1.56s infinite;
+  filter:drop-shadow(0 0 3px #b8cce767);
+  will-change:transform;
+}
+@keyframes ios-cross-strike{
+  0%{transform:var(--strike-from,scale(1.06))}
+  12%{transform:translate(-.3px,-2px) rotate(-2deg) scale(1.34)}
+  25%{transform:translate(.75px,1px) rotate(8deg) scale(.79)}
+  38%{transform:translate(.25px,-.6px) rotate(2deg) scale(1.15)}
+  48%{transform:translate(0px,0px) rotate(0deg) scale(1.06)}
+  60%{transform:translate(.3px,-1.7px) rotate(2deg) scale(1.30)}
+  73%{transform:translate(-.75px,.8px) rotate(-7deg) scale(.82)}
+  87%{transform:translate(-.25px,-.5px) rotate(-2deg) scale(1.13)}
+  100%{transform:translate(0px,0px) rotate(0deg) scale(1.06)}
+}
+.collection-dialog[data-platform="ios"]:not(.ios-closing) .collection-close.ios-close-striking:not(:active) .ios-close-pressure{
+  animation:ios-pressure-out 1.56s ease-out both,ios-pressure-stress 2.85s ease-in-out 1.56s infinite;
+  will-change:transform,opacity;
+}
+@keyframes ios-pressure-out{
+  0%{opacity:var(--strike-pressure-opacity,0);transform:var(--strike-pressure-from,scale(.5))}
+  19%{opacity:0;transform:scale(.5)}
+  25%{opacity:.95;transform:scale(.85)}
+  48%{opacity:0;transform:scale(2.15)}
+  50%,67%{opacity:0;transform:scale(.5)}
+  73%{opacity:.84;transform:scale(.85)}
+  100%{opacity:0;transform:scale(2.05)}
+}
+/* CSS animations, not transitions, share the glyph's animation start time.
+   Keep the first strike at 25%, the second at 73%, and finish together. */
+.collection-dialog[data-platform="ios"]:not(.ios-closing) .collection-close.ios-close-striking .crack-main{
+  animation:ios-crack-grow 1.56s linear both,ios-crack-stress var(--stress-period,2.4s) ease-in-out calc(1.56s + var(--stress-phase,0s)) infinite;transition:none;
+}
+.collection-dialog[data-platform="ios"]:not(.ios-closing) .collection-close.ios-close-striking .crack-branch{
+  animation:ios-crack-branch-grow 1.56s linear both,ios-crack-stress var(--stress-period,2.4s) ease-in-out calc(1.56s + var(--stress-phase,0s)) infinite;transition:none;
+}
+@keyframes ios-crack-grow{
+  0%,25%{stroke-dashoffset:var(--crack-from,1)}
+  38%{stroke-dashoffset:calc(var(--crack-from,1) * .94)}
+  60%{stroke-dashoffset:calc(var(--crack-from,1) * .78)}
+  73%{stroke-dashoffset:calc(var(--crack-from,1) * .65)}
+  84%{stroke-dashoffset:calc(var(--crack-from,1) * .32)}
+  96%{stroke-dashoffset:calc(var(--crack-from,1) * .04)}
+  100%{stroke-dashoffset:0}
+}
+@keyframes ios-crack-branch-grow{
+  0%,73%{stroke-dashoffset:var(--crack-from,1)}
+  81%{stroke-dashoffset:calc(var(--crack-from,1) * .88)}
+  93%{stroke-dashoffset:calc(var(--crack-from,1) * .22)}
+  100%{stroke-dashoffset:0}
+}
+.collection-dialog[data-platform="ios"]:not(.ios-closing) .collection-close.ios-close-healing:not(:active) .ios-close-cross{
+  animation:ios-cross-heal .85s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes ios-cross-heal{
+  0%{transform:var(--heal-from,scale(1.06));filter:var(--heal-filter,drop-shadow(0 0 3px #b8cce767))}
+  22%{transform:scale(1.43);filter:drop-shadow(0 0 7px #dceaffa0)}
+  54%{transform:scale(.63);filter:drop-shadow(0 0 8px #dceaffc0)}
+  76%{transform:scale(1.20)}
+  88%{transform:scale(.94)}
+  100%{transform:scale(1);filter:none}
+}
+.collection-dialog[data-platform="ios"]:not(.ios-closing) .collection-close.ios-close-healing:not(:active) .ios-close-pressure{
+  animation:ios-pressure-in .78s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes ios-pressure-in{
+  0%{opacity:var(--heal-pressure-opacity,0);transform:var(--heal-pressure-from,scale(2.2))}
+  16%{opacity:.75;transform:scale(1.95)}
+  57%{opacity:1;transform:scale(.62)}
+  76%,100%{opacity:0;transform:scale(.12)}
+}
+.collection-dialog[data-platform="ios"] .collection-close.ios-close-healing:not(:hover) .glass-hover-chips>*{
+  transition:transform .57s cubic-bezier(.5,0,.2,1),opacity .62s;
+}
+.collection-dialog[data-platform="ios"].ios-closing .ios-close-cross{
+  animation:ios-cross-disintegrate .10s ease-out both;transition:none;
+}
+@keyframes ios-cross-disintegrate{
+  0%{opacity:1;transform:var(--burst-from,scale(1));filter:var(--burst-filter,none)}
+  34%{opacity:1;transform:scale(.82);filter:drop-shadow(0 0 5px #e1edff)}
+  65%{opacity:.45;transform:scale(1.03)}
+  100%{opacity:0;transform:scale(1.03)}
+}
+.collection-dialog[data-platform="ios"].ios-closing .ios-close-fragments{filter:drop-shadow(0 0 1.2px #d8eaff90)}
+.collection-dialog[data-platform="ios"].ios-closing .ios-close-pressure{animation:ios-pressure-burst .25s ease-out both}
+@keyframes ios-pressure-burst{0%{opacity:var(--burst-pressure-opacity,0);transform:var(--burst-pressure-from,scale(.55))}20%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(2.3)}}
+@media(prefers-reduced-motion:reduce){
+  .collection-dialog[data-platform="ios"] .collection-close :is(.ios-close-cross,.ios-close-pressure){animation:none!important}
+  .collection-dialog[data-platform="ios"] .ios-close-pressure{display:none}
+}
+
+/* Held hover: glass remains under tension; no repeated full impacts or timers. */
+@keyframes ios-cross-stress{
+  0%,100%{transform:translate(0,0) rotate(0) scale(1.06)}
+  15%{transform:translate(-1.5px,-1px) rotate(-3deg) scale(1.17)}
+  28%{transform:translate(-2.2px,-.65px) rotate(-4.5deg) scale(1.23)}
+  39%{transform:translate(1.1px,.55px) rotate(3deg) scale(1.10)}
+  47%{transform:translate(2px,-.35px) rotate(4deg) scale(1.19)}
+  57%{transform:translate(.6px,.8px) rotate(1deg) scale(1.01)}
+  66%{transform:translate(-.6px,.35px) rotate(-1.5deg) scale(.99)}
+  82%{transform:translate(1.55px,-.85px) rotate(3deg) scale(1.18)}
+  92%{transform:translate(.6px,-.3px) rotate(1deg) scale(1.09)}
+}
+@keyframes ios-pressure-stress{
+  0%,100%{opacity:0;transform:scale(2.05)}
+  15%{opacity:0;transform:scale(.95)}
+  30%{opacity:.27;transform:scale(1.13)}
+  52%{opacity:.08;transform:scale(1.54)}
+  70%{opacity:0;transform:scale(1.75)}
+}
+@keyframes ios-crack-stress{
+  0%,100%{stroke-opacity:1}
+  24%{stroke-opacity:.72}
+  36%{stroke-opacity:1}
+  40%{stroke-opacity:.48}
+  44%{stroke-opacity:.95}
+  72%{stroke-opacity:.77}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .collection-dialog[data-platform="ios"]:not(.ios-closing) .collection-close.ios-close-striking .glass-hover-chips>*{
+    animation:ios-chip-stress var(--stress-period,2.4s) ease-in-out calc(1.56s + var(--stress-phase,0s)) infinite;
+  }
+}
+@keyframes ios-chip-stress{
+  0%,100%{opacity:var(--chip-opacity,.7);transform:translate(var(--dx),var(--dy)) scale(1)}
+  25%{opacity:calc(var(--chip-opacity,.7)*.7);transform:translate(calc(var(--dx) + var(--tremor-x)),calc(var(--dy) + var(--tremor-y))) rotate(var(--tremor-turn)) scale(.92)}
+  41%{opacity:var(--chip-opacity,.7);transform:translate(calc(var(--dx) - var(--tremor-x)),calc(var(--dy) - var(--tremor-y))) rotate(calc(var(--tremor-turn)*-.5)) scale(1.05)}
+  48%{opacity:calc(var(--chip-opacity,.7)*.5);transform:translate(var(--dx),var(--dy)) rotate(var(--tremor-turn)) scale(.88)}
+  70%{opacity:var(--chip-opacity,.7);transform:translate(calc(var(--dx) + var(--tremor-x)*.5),calc(var(--dy) + var(--tremor-y)*.5)) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.collection-close *{animation:none!important;transition:none!important}}
+.catalog-page .flow-glass-action>.flow-contact-layer{
+ position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit;
+ background:radial-gradient(circle at var(--contact-x) var(--contact-y),#f1f6ff96 0%,#b4ceff50 19%,transparent 67%);
+ opacity:0;animation:flow-contact-life .69s cubic-bezier(.17,.65,.25,1) both;
+}
+.catalog-page .flow-contact-layer::before,.catalog-page .flow-contact-layer::after{
+ content:"";position:absolute;left:var(--contact-x);top:var(--contact-y);width:var(--contact-size);height:var(--contact-size);
+ border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) scale(.025);opacity:0;
+}
+.catalog-page .flow-contact-layer::before{
+ border:1.5px solid #e4efffd0;box-shadow:0 0 11px #b7d1ff80,inset 0 0 8px #d5e5ff45;
+ animation:flow-contact-ring .69s cubic-bezier(.13,.65,.27,1) both;
+}
+.catalog-page .flow-contact-layer::after{
+ background:radial-gradient(circle,transparent 58%,#c6daff33 67%,transparent 75%);
+ animation:flow-contact-ring .58s cubic-bezier(.15,.55,.25,1) .075s both;
+}
+.catalog-page .primary.flow-glass-action>.flow-contact-layer{
+ background:radial-gradient(circle at var(--contact-x) var(--contact-y),#ffffffc0 0%,#91a7cf65 28%,transparent 72%);
+}
+@keyframes flow-contact-life{0%{opacity:0}10%{opacity:1}32%{opacity:.83}100%{opacity:0}}
+@keyframes flow-contact-ring{0%{opacity:1;transform:translate(-50%,-50%) scale(.025)}36%{opacity:.85}100%{opacity:0;transform:translate(-50%,-50%) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.catalog-page .flow-glass-action>.flow-contact-layer{display:none!important}}.collection-close .ios-close-art .ios-close-cross{opacity:1}.collection-dialog.ios-closing .ios-close-cross{animation:ios-cross-disintegrate .10s ease-out both}.collection-dialog .ios-close-art .ios-close-orbit,.collection-dialog .ios-close-art .ios-close-flare{opacity:0}.collection-dialog .collection-close:hover .ios-close-orbit{opacity:.8}.collection-dialog .ios-close-art .ios-close-pressure{opacity:0}.collection-dialog .collection-close.ios-close-striking .ios-close-pressure{animation:ios-pressure-out 1.56s ease-out both,ios-pressure-stress 2.85s ease-in-out 1.56s infinite}.collection-dialog .ios-close-art .ios-close-fragments{opacity:0}.collection-dialog.ios-closing .ios-close-art .ios-close-fragments{opacity:1}.window.collection-dialog{overflow:visible}.collection-dialog .collection-close{isolation:auto}.collection-close .ios-glass-fracture{z-index:0}.collection-close .ios-close-art{z-index:1}.collection-close .ios-glass-fracture path{fill:none}.collection-close .ios-glass-fracture .glass-hover-chips path{fill:#dce8f9}.collection-dialog.ios-closing .ios-glass-fracture .glass-crack{stroke-dashoffset:0}.quality-low .glass-popover{backdrop-filter:none}.live-optical-mesh{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.layer-panel{z-index:1}.live-optics .layer-panel,.live-optics .segmented,.live-optics .indicator,.live-optics .layer-grid .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.live-optics .layer-panel{background:linear-gradient(145deg,#ffffff0b,#ffffff03)}.live-optics .segmented{background:#0002}.live-optics .layer-grid .glass{background:#ffffff07}.lab-compare{gap:5px}.lab-compare .chip{font-size:10px;min-height:28px}.demo-controls{max-height:42%;overflow:auto}.lens{top:32%}.demo-controls label[hidden]{display:none!important}.demo-controls label{font-size:11px}.demo-controls output{font-variant-numeric:tabular-nums;color:#e5e9f4;min-width:28px}.lab-compare .glass-check input{width:16px;height:16px}.lens[data-renderer=blur],.lens[data-renderer=tabs],.lens[data-renderer=kube]{background:rgba(255,255,255,var(--lab-tint,.04))}.demo-controls{gap:7px}.demo-controls input[type=range]{width:75px}</style></head><body class="catalog-page">
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" color-interpolation-filters="sRGB"><defs id="filters"></defs><symbol id="i-layers" viewBox="0 0 32 32"><path d="M3 11 16 4 29 11 16 18Z" fill="#dbe9ff30" stroke="currentColor"/><path d="m3 17 13 7 13-7M3 23l13 7 13-7" fill="none" stroke="currentColor" stroke-linecap="round"/></symbol><symbol id="i-eye" viewBox="0 0 32 32"><path d="M2 16q14-18 28 0-14 18-28 0Z"/><circle class="eye-pupil moving" cx="16" cy="16" r="5"/><path d="M17 13l1-1" stroke="#fff"/></symbol><symbol id="i-copy" viewBox="0 0 32 32"><rect class="moving copy-back" x="5" y="5" width="16" height="16" rx="4"/><rect class="moving copy-front" x="12" y="12" width="15" height="15" rx="4" fill="#6a86a855"/><path d="M16 19h7m-7 4h5"/></symbol><symbol id="i-download" viewBox="0 0 32 32"><path d="M5 22v5h22v-5M9 15l7 7 7-7"/><path class="moving" d="M16 4v17"/></symbol><symbol id="i-settings" viewBox="0 0 32 32"><path d="M5 8h22M5 16h22M5 24h22"/><g class="moving" fill="#40597d"><circle cx="11" cy="8" r="3"/><circle cx="21" cy="16" r="3"/><circle cx="13" cy="24" r="3"/></g></symbol><symbol id="i-search" viewBox="0 0 32 32"><circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m19 19 9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol></svg>
-<div class="shell"><header class="top"><div class="brand"><div class="brandmark glass" aria-hidden="true"><svg width="23" height="23"><use href="#i-layers"/></svg></div><div>Liquid Glass <small style="display:block">DESIGN PACK / REVIEW 0.3.0</small></div></div><div class="top-controls"><label class="control-label">Оптика<select id="renderer"><option value="tabs">Recommended — геометрия</option><option value="jcm">JCM — кромка</option><option value="physical">Archisvaze / Kube — профиль</option><option value="blur">Blur — контроль</option></select></label><label class="control-label">Движение<select id="motion"><option value="alive">Живое</option><option value="calm">Спокойное</option></select></label><label class="control-label">Материал<select id="material"><option value="glass">Стекло</option><option value="solid">Без стекла</option></select></label><label class="control-label">Графика<select id="quality"><option value="auto">Авто</option><option value="high">Полная</option><option value="balanced">Сбалансированная</option><option value="low">Экономная</option></select></label><button class="chip glass" id="theme" aria-label="Переключить тему">◐</button></div></header>
+<div class="shell"><header class="top"><div class="brand"><div class="brandmark glass" aria-hidden="true"><svg width="23" height="23"><use href="#i-layers"/></svg></div><div>Liquid Glass <small style="display:block">DESIGN PACK / REVIEW 0.4.0</small></div></div><div class="top-controls"><label class="control-label">Оптика<select id="renderer"><option value="tabs">Recommended — геометрия</option><option value="jcm">JCM — кромка</option><option value="arch">Archisvaze — SVG</option><option value="kube">Kube — профиль</option><option value="blur">Blur — контроль</option></select></label><label class="control-label">Движение<select id="motion"><option value="alive">Живое</option><option value="calm">Спокойное</option></select></label><label class="control-label">Материал<select id="material"><option value="glass">Стекло</option><option value="solid">Без стекла</option></select></label><label class="control-label">Графика<select id="quality"><option value="auto">Авто</option><option value="high">Полная</option><option value="balanced">Сбалансированная</option><option value="low">Экономная</option></select></label><button class="chip glass" id="theme" aria-label="Переключить тему">◐</button></div></header>
 <main id="slides">
 <section class="slide" data-id="intro"><div class="copy"><span class="eyebrow">01 / Design philosophy</span><h1>Интерфейсы нового поколения</h1><p>Liquid Glass — выразительная кроссплатформенная система. Живой отклик, продуманная оптика и уважение к ресурсам устройства. Красота, у которой есть смысл.</p><div class="note">Интерактивный черновик для согласования. Меняй оптику и характер движения на любом экране.</div><div><button class="chip glass" data-next>Начать просмотр →</button></div></div><div class="stage"><div class="hero-art" id="reference-hero" role="img" aria-label="Интерактивная графика Recommended Apps"></div><span class="stage-caption">Живой материал · Review prototype</span></div></section>
 <section class="slide" data-id="material"><div class="copy"><span class="eyebrow">02 / Material</span><h2>Стекло не равно прозрачность</h2><p>Стеклянная оболочка преломляет окружение. Непрозрачный элемент тоже может быть живым, реагировать и двигаться.</p><div class="note">Материал и интенсивность анимации — две независимые настройки. Сравни четыре состояния, меняя общий режим.</div></div><div class="stage"><div class="stage-inner"><div class="samples"><button class="sample glass force-glass" data-optic><span class="symbol"></span><strong>Стекло</strong><small>Оптическая глубина</small></button><button class="sample solid"><span class="symbol"></span><strong>Solid</strong><small>Контраст и реакция</small></button><button class="sample glass force-glass" data-optic><span class="symbol"></span><strong>Лёгкое стекло</strong><small>Низкая визуальная нагрузка</small></button><button class="sample solid"><span class="symbol"></span><strong>Плотная поверхность</strong><small>Контент и читаемость</small></button></div></div></div></section>
-<section class="slide" data-id="optics"><div class="copy"><span class="eyebrow">03 / Glass Lab</span><h2>Оптика материала</h2><p>Перемещай линзу над буквами и сеткой. Сравни три поля преломления на одинаковой сцене, не меняя форму.</p><div class="note" id="renderer-info">Recommended: геометрическое поле с плавным переходом. SVG-адаптация, не идентичный оригиналу движок.</div></div><div class="stage" id="lab" data-grid><div class="big-text">LIQUID GLASS<br>abcdefgh 012345<br>OPTICAL FIELD</div><div class="lens glass" data-optic tabindex="0" role="group" aria-label="Перемещаемая линза, стрелки для движения"><span class="lens-handle">Перетащи</span></div><div class="demo-controls"><label>Сила <input id="strength" type="range" min="0" max="90" value="44"></label><label>Кромка <input id="bezel" type="range" min="5" max="45" value="22"></label><label>IOR <input id="ior" type="range" min="1" max="3" step=".1" value="1.8"></label><label>Профиль <select id="profile"><option value="squircle">Squircle</option><option value="circle">Circle</option><option value="concave">Concave</option><option value="lip">Lip</option></select></label><label>Blur <input id="frost" type="range" min="0" max="5" step=".25" value=".75"></label></div><span class="stage-caption" id="capability">Проверка возможностей браузера</span></div></section>
+<section class="slide" data-id="optics"><div class="copy"><span class="eyebrow">03 / Glass Lab</span><h2>Оптика материала</h2><p>Перемещай линзу над буквами и сеткой. Сравни исходные пресеты или зафиксируй размеры для сопоставления оптики.</p><div class="note" id="renderer-info">Recommended: геометрическое поле с плавным переходом. SVG-адаптация, не идентичный оригиналу движок.</div></div><div class="stage" id="lab" data-grid><div class="big-text">LIQUID GLASS<br>abcdefgh 012345<br>OPTICAL FIELD</div><div class="lens glass" data-optic tabindex="0" role="group" aria-label="Перемещаемая линза, стрелки для движения"><span class="lens-handle">Перетащи</span></div><div class="lab-compare"><a class="chip glass" id="original-link" target="_blank" rel="noopener">Оригинал ↗</a><button class="chip glass" id="reset-optics">Пресет источника</button><label class="glass-check"><input id="keep-geometry" type="checkbox">Та же форма</label><label>Фон <select id="lab-bg"><option value="grid">Сетка и текст</option><option value="colors">Цветовые полосы</option><option value="detail">Тонкие линии</option></select></label></div><div class="demo-controls"><label>Сила <input id="strength" type="range" min="0" max="120" value="44"></label><label>Кромка <input id="bezel" type="range" min="5" max="80" value="22"></label><label>IOR <input id="ior" type="range" min="1" max="3" step=".1" value="1.8"></label><label>Профиль <select id="profile"><option value="squircle">Squircle</option><option value="circle">Circle</option><option value="concave">Concave</option><option value="lip">Lip</option></select></label><label>Blur <input id="frost" type="range" min="0" max="8" step=".1" value=".75"></label><label>Толщина <input id="thickness" type="range" min="1" max="200" value="80"></label><label>Scale <input id="scale-ratio" type="range" min="0" max="2" step=".05" value="1"></label><label>Блик <input id="spec" type="range" min="0" max="1" step=".05" value=".5"></label><label>Spec sat <input id="spec-sat" type="range" min="0" max="12" step=".1" value="4"></label><label>Chroma <input id="chroma" type="range" min="0" max="2" step=".05" value=".5"></label><label>Tint <input id="tint" type="range" min="0" max=".4" step=".01" value=".08"></label><label>Rim <input id="rim" type="range" min="0" max="1" step=".05" value=".6"></label><label>Сат. <input id="sat" type="range" min=".5" max="3" step=".1" value="1.8"></label><label>Свет <input id="light-angle" type="range" min="-3.1416" max="3.1416" step=".0001" value="1.0472"></label><label>Тень <input id="inner-shadow" type="range" min="0" max="40" value="20"></label><label>Внешняя <input id="outer-shadow" type="range" min="0" max="50" value="24"></label><label>Ширина <input id="lens-size" type="range" min="60" max="420" value="180"></label><label>Высота <input id="lens-height" type="range" min="40" max="300" value="180"></label><label>Радиус <input id="lens-radius" type="range" min="10" max="150" value="90"></label></div><span class="stage-caption" id="capability">Проверка возможностей браузера</span></div></section>
 <section class="slide" data-id="layers"><div class="copy"><span class="eyebrow">04 / Shared scene</span><h2>Слои видят друг друга</h2><p>Панель, переключатель и кнопки не должны существовать как изолированные картинки. Нажатие передаёт реакцию родительской поверхности и соседним элементам.</p><div class="note">Векторная сцена ниже действительно преобразует линии последовательно через родительскую и дочернюю геометрию. Полное преломление произвольного вложенного DOM остаётся предметом проверки.</div></div><div class="stage" id="layer-stage"><div class="layer-panel glass" data-optic><div class="segmented glass" data-optic id="segments"><div class="indicator glass" data-optic></div><button aria-pressed="true">Обзор</button><button aria-pressed="false">Стекло</button><button aria-pressed="false">Движение</button></div><canvas class="scene" id="scene" aria-label="Упорядоченная векторная оптическая сцена"></canvas><div class="layer-grid"><button class="chip glass" data-optic data-pulse>Импульс</button><button class="chip glass" data-optic data-pulse>Соседний слой</button></div><span class="small">Подложка → панель → выделенный элемент</span></div></div></section>
 <section class="slide" data-id="motion"><div class="copy"><span class="eyebrow">05 / Motion direction</span><h2>Живое и спокойное</h2><p>У живого интерфейса есть инициатива, характер и событийные реакции. Спокойный сохраняет понятную обратную связь без сложных событий и декоративного движения.</p><div class="note">Переключатель «Движение» работает независимо от материала. В обоих режимах клик остаётся понятным.</div></div><div class="stage plain"><div class="stage-inner"><div class="icons"><div class="icon-wrap"><button class="icon-button glass" data-optic data-icon="settings" aria-label="Настройки"><svg viewBox="0 0 32 32"><path d="M5 8h22M5 16h22M5 24h22"/><g class="moving" fill="#40597d"><circle cx="11" cy="8" r="3"/><circle cx="21" cy="16" r="3"/><circle cx="13" cy="24" r="3"/></g></svg></button><small>Регулировка</small></div><div class="icon-wrap"><button class="icon-button solid" data-icon="download" aria-label="Загрузка"><svg viewBox="0 0 32 32"><path d="M5 22v5h22v-5M9 15l7 7 7-7"/><path class="moving" d="M16 4v17"/></svg></button><small>Solid</small></div></div><div class="status" aria-live="polite">Наведи, удерживай, нажми</div></div></div></section>
 <section class="slide" data-id="icons"><div class="copy"><span class="eyebrow">06 / Semantic icons</span><h2>У иконок есть характер</h2><p>Каждый символ раскрывает смысл действия. Глаз открывается, документы расходятся, стрелка оживает. Состояния не ограничиваются универсальным scale.</p><div class="note">Покой → вход → удержание → выход → нажатие → подтверждение. Пробуй быстрые повторные входы и отмену.</div></div><div class="stage plain"><div class="stage-inner"><div class="icons"><div class="icon-wrap"><button class="icon-button glass" data-optic data-icon="preview" aria-label="Предпросмотр"><svg viewBox="0 0 32 32"><path d="M2 16q14-18 28 0-14 18-28 0Z"/><circle class="eye-pupil moving" cx="16" cy="16" r="5"/><path d="M17 13l1-1"/></svg></button><small>Preview</small></div><div class="icon-wrap"><button class="icon-button glass" data-optic data-icon="copy" aria-label="Копирование"><svg viewBox="0 0 32 32"><rect class="moving copy-back" x="5" y="5" width="16" height="16" rx="4"/><rect class="moving copy-front" x="12" y="12" width="15" height="15" rx="4" fill="#6a86a855"/><path d="M16 19h7m-7 4h5"/></svg></button><small>Copy</small></div><div class="icon-wrap"><button class="icon-button glass" data-optic data-icon="download" aria-label="Загрузка"><svg viewBox="0 0 32 32"><path d="M5 22v5h22v-5M9 15l7 7 7-7"/><path class="moving" d="M16 4v17"/></svg></button><small>Download</small></div></div><div class="status" aria-live="polite">Покой</div><small>Демо состояния, реальных копирований и загрузок нет</small></div></div></section>
 <section class="slide" data-id="fracture"><div class="copy"><span class="eyebrow">07 / Living glass</span><h2>Событие, напряжение, заживление</h2><p>Наведи на кнопку закрытия, удерживай, отведи курсор или закрой окно. Трещины — событийный эффект, а не постоянный шум.</p><div class="note">Прототип по механике Recommended: развитие трещин, фаза напряжения, восстановление, завершение. Не финальная физическая модель.</div></div><div class="stage" id="fracture-stage"><div class="window glass" data-optic data-window="open" data-fracture="idle"><div class="fracture" aria-hidden="true"><svg viewBox="0 0 300 180" preserveAspectRatio="none"></svg></div><div class="window-top"><strong>Living surface</strong><button class="close" aria-label="Закрыть окно">×</button></div><div class="window-lines"><div class="window-row" data-art="settings">Настройки интерфейса <span>›</span></div><div class="window-row" data-art="preview">Предпросмотр <span>›</span></div><div class="window-row" data-art="json">Параметры <span>›</span></div></div><button class="chip glass" data-optic data-pulse>Действие на поверхности</button></div><button class="chip glass" data-open style="position:absolute;bottom:36px">Открыть снова</button><span class="stage-caption" id="fracture-status">Покой → наведение → напряжение → заживление</span></div></section>
 <section class="slide" data-id="windows"><div class="copy"><span class="eyebrow">08 / Window lifecycle</span><h2>Открытие и закрытие</h2><p>Окно появляется из понятного источника, сохраняет направление и возвращает внимание туда, где было начато действие.</p><div class="note">Проверяем повторное открытие, отмену и непрерывность перехода. Escape закрывает демонстрационное окно.</div></div><div class="stage"><div class="window glass" id="demo-window" data-optic data-window="closed" inert><div class="window-top"><strong>Настройки</strong><button class="close" aria-label="Закрыть настройки">×</button></div><div class="window-lines"><div class="window-row" data-art="settings">Настройки интерфейса <span>›</span></div><div class="window-row" data-art="preview">Предпросмотр <span>›</span></div><div class="window-row" data-art="json">Параметры <span>›</span></div></div><button class="chip glass" data-optic id="done">Готово</button></div><button id="open-window" class="chip glass" data-optic style="position:absolute;bottom:38px">Открыть настройки</button></div></section>
-<section class="slide" data-id="switch"><div class="copy"><span class="eyebrow">09 / Controls · Kube</span><h2>Switch</h2><p>Переход между состояниями — отдельное взаимодействие. Ползунок меняет форму при нажатии и мягко приходит в новое положение.</p><div class="note">Кандидат по понравившейся механике Kube. Профиль Lip, точное поведение при перетаскивании и оптические края ещё требуют приёмки.</div></div><div class="stage"><div class="stage-inner"><button class="switch" id="switch" role="switch" aria-checked="false" aria-label="Демонстрационный переключатель"><span class="thumb glass" data-optic></span></button><div class="status" id="switch-status">Выключен</div><label class="glass-check force-row"><input id="force-switch" type="checkbox">Показать активную линзу</label></div></div></section>
-<section class="slide" data-id="slider"><div class="copy"><span class="eyebrow">10 / Controls · priority reference</span><h2>Slider</h2><p>Шкала и ползунок — одна непрерывная система. Заполнение должно доходить до текущей позиции, а не отставать или исчезать при движении.</p><div class="note">Kube — приоритетный референс. Проверь крайние положения, движение в обе стороны и точность заполнения.</div></div><div class="stage"><div class="slider-box"><div class="row" style="justify-content:space-between"><strong>Интенсивность</strong><output id="slider-value">50%</output></div><div class="slider-visual" id="slider-visual"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-thumb glass" data-optic></div><input id="slider" type="range" min="0" max="100" value="50" aria-label="Интенсивность"></div><label class="glass-check force-row"><input id="force-slider" type="checkbox">Показать активную линзу</label><small>Мышь, касание и стрелки клавиатуры</small></div></div></section>
+<section class="slide" data-id="switch"><div class="copy"><span class="eyebrow">09 / Controls · Kube</span><h2>Switch</h2><p>Переход между состояниями — отдельное взаимодействие. Ползунок меняет форму при нажатии и мягко приходит в новое положение.</p><div class="note">Кандидат по понравившейся механике Kube. Профиль Lip, точное поведение при перетаскивании и оптические края ещё требуют приёмки.</div></div><div class="stage"><div class="stage-inner"><button class="switch" id="switch" role="switch" aria-checked="false" aria-label="Демонстрационный переключатель"><span class="thumb glass" data-optic></span></button><div class="status" id="switch-status">Выключен</div><label class="glass-check force-row"><input id="force-switch" type="checkbox">Показать активную линзу</label><label class="glass-check"><input class="ref-palette" type="checkbox">Палитра оригинала</label><label class="glass-check"><input class="ref-control" type="checkbox" checked>Оптика Kube для компонента</label></div></div></section>
+<section class="slide" data-id="slider"><div class="copy"><span class="eyebrow">10 / Controls · priority reference</span><h2>Slider</h2><p>Шкала и ползунок — одна непрерывная система. Заполнение должно доходить до текущей позиции, а не отставать или исчезать при движении.</p><div class="note">Kube — приоритетный референс. Проверь крайние положения, движение в обе стороны и точность заполнения.</div></div><div class="stage"><div class="slider-box"><div class="row" style="justify-content:space-between"><strong>Интенсивность</strong><output id="slider-value">50%</output></div><div class="slider-visual" id="slider-visual"><div class="slider-track"><div class="slider-fill"></div></div><div class="slider-thumb glass" data-optic></div><input id="slider" type="range" min="0" max="100" value="50" aria-label="Интенсивность"></div><label class="glass-check force-row"><input id="force-slider" type="checkbox">Показать активную линзу</label><label class="glass-check"><input class="ref-palette" type="checkbox">Палитра оригинала</label><label class="glass-check"><input class="ref-control" type="checkbox" checked>Оптика Kube для компонента</label><small>Мышь, касание и стрелки клавиатуры</small></div></div></section>
 <section class="slide" data-id="search"><div class="copy"><span class="eyebrow">11 / Search · partial reference</span><h2>Searchbox</h2><p>Компактный элемент раскрывается в поле ввода. Проверяем расширение и сворачивание, фокус, очистку и возврат внимания.</p><div class="note">Из Kube выбрана именно идея расширения. Остальное — эксперимент для обсуждения, не согласованный дизайн.</div></div><div class="stage"><div class="stage-inner"><div class="search-wrap glass" data-optic id="search-wrap"><button id="search-open" aria-label="Открыть поиск"><svg width="24" height="24" viewBox="0 0 32 32"><use href="#i-search"/></svg></button><input id="search-input" placeholder="Поиск" aria-label="Поиск" tabindex="-1"><button class="search-clear" id="search-clear" aria-label="Очистить" tabindex="-1">×</button></div><small>Кликни на лупу, введи текст, нажми Escape</small></div></div></section>
 
 <section class="slide" data-id="platforms"><div class="copy"><span class="eyebrow">Platform adaptation</span><h2>Одна система, пять сред</h2><p>Общий язык материала и отклика. Разная геометрия, плотность и навигация для Windows, macOS, iOS, Android и Web.</p><div class="note">Кликабельная концепция: один и тот же статус сервиса в разных оболочках. Не нативные приложения и не окончательные платформенные пресеты.</div></div><div class="stage" data-tall><div class="platform-demo"><div class="platform-tabs" id="platform-tabs"><button class="chip glass" data-platform="windows" aria-pressed="true">Windows</button><button class="chip glass" data-platform="macos" aria-pressed="false">macOS</button><button class="chip glass" data-platform="ios" aria-pressed="false">iOS</button><button class="chip glass" data-platform="android" aria-pressed="false">Android</button><button class="chip glass" data-platform="web" aria-pressed="false">Web</button></div><div class="platform-frame glass" data-platform="windows" data-optic><div class="platform-bar"><strong id="platform-title">Windows · Services</strong><span class="platform-dots" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="platform-card glass" data-optic><span><strong>Worker</strong><br><span id="platform-state">Готов к работе</span></span><button class="chip glass" id="platform-action">Запустить</button></div><div class="platform-card solid"><span>Состояние интерфейса</span><strong id="platform-count">0</strong></div><small>Демо общего состояния при смене платформы</small></div></div></div></section>
@@ -350,12 +553,12 @@ const slides=$$('.slide'),renderer=$('#renderer'),motion=$('#motion'),material=$
 let current=0,frame=0,selected=0;const quality=$('#quality');let effectiveQuality='high';
 function readStorage(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
-const notes=readStorage('lg-review-v1',{});let config=readStorage('lg-config-v1',{});
+const notes=readStorage('lg-review-v1',{});let config=readStorage('lg-config-v1',{});if(config.renderer==='physical')config.renderer='arch';
 for(const el of [renderer,motion,material,quality])if([...el.options].some(o=>o.value===config[el.id]))el.value=config[el.id];
 document.body.classList.toggle('theme-light',config.light===true);
-const messages={tabs:'Recommended: геометрическое поле с плавным переходом и ограничением у кромки. SVG-адаптация, не исходный canvas-движок.',jcm:'JCM-inspired: квадратичное затухание от края. Экспериментальная адаптация без отдельного RGB-разложения.',physical:'Archisvaze / Kube-inspired: вычисление по профилю поверхности, толщине и показателю преломления. SVG-адаптация.',blur:'Контрольный вариант: обычный blur без оптического смещения.'};
+const messages={tabs:'Recommended: исходное упорядоченное поле геометрии, SVG-адаптер для DOM.',jcm:'JCM: исходная карта и RGB dispersion, saturation, rim.',arch:'Archisvaze: исходный профиль Снелла, displacement + specular map.',kube:'Kube: независимая реконструкция физического профиля и бликов; не исходный код.',blur:'Контрольный режим без преломления.'};
 function chooseQuality(){if(quality.value!=='auto')return quality.value;if(reduced.matches||transparent.matches)return 'low';const cores=navigator.hardwareConcurrency||4,mem=navigator.deviceMemory||4;return cores<=2||mem<=2?'low':cores<=4||mem<4?'balanced':'high'}
-function settings(){for(const el of [renderer,motion,material,quality])syncSelect(el);effectiveQuality=chooseQuality();for(const k of ['high','balanced','low'])document.body.classList.toggle('quality-'+k,k===effectiveQuality);$('#quality-active').value=({high:'Полная',balanced:'Сбалансированная',low:'Экономная'})[effectiveQuality];$('#map-limit').value=effectiveQuality==='high'?'180 px':effectiveQuality==='balanced'?'96 px':'0 px';document.body.classList.toggle('mode-calm',motion.value==='calm'||reduced.matches);document.body.classList.toggle('material-solid',material.value==='solid');$('#renderer-info').textContent=messages[renderer.value];config={renderer:renderer.value,motion:motion.value,material:material.value,quality:quality.value,light:document.body.classList.contains('theme-light')};store('lg-config-v1',config);schedule()}
+function settings(){if(lastRenderer!==renderer.value){lastRenderer=renderer.value;loadPreset(renderer.value)}for(const el of [renderer,motion,material,quality])syncSelect(el);effectiveQuality=chooseQuality();for(const k of ['high','balanced','low'])document.body.classList.toggle('quality-'+k,k===effectiveQuality);$('#quality-active').value=({high:'Полная',balanced:'Сбалансированная',low:'Экономная'})[effectiveQuality];$('#map-limit').value=effectiveQuality==='high'?'180 px':effectiveQuality==='balanced'?'96 px':'0 px';document.body.classList.toggle('mode-calm',motion.value==='calm'||reduced.matches);document.body.classList.toggle('material-solid',material.value==='solid');$('#renderer-info').textContent=messages[renderer.value];config={renderer:renderer.value,motion:motion.value,material:material.value,quality:quality.value,light:document.body.classList.contains('theme-light')};store('lg-config-v1',config);schedule()}
 for(const el of [renderer,motion,material,quality])el.addEventListener('change',settings);
 $('#theme').onclick=()=>{document.body.classList.toggle('theme-light');settings()};
 reduced.addEventListener('change',settings);transparent.addEventListener('change',settings);
@@ -372,12 +575,345 @@ function displacement(x,y,w,h,r,bezel,strength,kind,profile,ior){const {d,nx,ny,
 const maps=new Map(),records=new Map();let serial=0;
 const chromium=/Chrom(?:e|ium)\/|Edg\//.test(navigator.userAgent)&&!/(CriOS|EdgiOS)/.test(navigator.userAgent);
 const svgCapable=chromium&&CSS.supports('backdrop-filter','url(#test)');
-function parameters(){return {strength:+$('#strength').value,bezel:+$('#bezel').value,ior:+$('#ior').value,profile:$('#profile').value,frost:+$('#frost').value}}
-function mapFor(w,h,r,p,kind){const key=[w,h,r,p.bezel,p.strength,p.ior,p.profile,kind,effectiveQuality].join('/');if(maps.has(key))return maps.get(key);const c=document.createElement('canvas'),s=Math.min(1,(effectiveQuality==='balanced'?96:180)/Math.max(w,h));c.width=Math.max(2,Math.round(w*s));c.height=Math.max(2,Math.round(h*s));const ctx=c.getContext('2d'),img=ctx.createImageData(c.width,c.height),bezel=Math.max(1,Math.min(p.bezel,w/2,h/2)),scale=2*Math.max(1,p.strength);for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const [dx,dy]=displacement((x+.5)/s,(y+.5)/s,w,h,r,bezel,p.strength,kind,p.profile,p.ior),i=(y*c.width+x)*4;img.data[i]=clamp(Math.round(127.5-dx/scale*255),0,255);img.data[i+1]=clamp(Math.round(127.5-dy/scale*255),0,255);img.data[i+2]=128;img.data[i+3]=255}ctx.putImageData(img,0,0);const result={url:c.toDataURL(),scale};maps.set(key,result);if(maps.size>64)maps.delete(maps.keys().next().value);return result}
-function clearOptic(el){el.style.removeProperty('backdrop-filter');el.style.removeProperty('-webkit-backdrop-filter');el.style.removeProperty('--control-filter');const rec=records.get(el);if(rec){rec.f.remove();records.delete(el)}}
-function applyOptics(){const p=parameters(),kind=renderer.value;$('#capability').textContent=svgCapable&&!transparent.matches&&effectiveQuality!=='low'?'SVG backdrop-filter · экспериментальная адаптация':'SVG недоступен или снижена прозрачность · обычный fallback';for(const el of $$('[data-optic]')){if(!el.getClientRects().length||transparent.matches||(material.value==='solid'&&!el.classList.contains('force-glass'))||kind==='blur'||!svgCapable||effectiveQuality==='low'){clearOptic(el);continue}const w=el.offsetWidth,h=el.offsetHeight;if(w<2||h<2)continue;const isSwitch=el.matches('.switch .thumb'),isSlider=el.matches('.slider-thumb'),local=(isSwitch||isSlider)?{...p,profile:isSwitch?'lip':'squircle',bezel:isSwitch?30:24,strength:Math.max(p.strength,55),frost:isSwitch?.2:0}:p;const localKind=(isSwitch||isSlider)&&kind==='tabs'?'physical':kind;const r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2),key=[w,h,r,localKind,effectiveQuality,...Object.values(local)].join('/');if(records.get(el)?.key===key)continue;clearOptic(el);const m=mapFor(w,h,r,local,localKind),id='optic-'+(++serial),f=svgNode('filter',{id,x:0,y:0,width:w,height:h,filterUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});f.append(svgNode('feGaussianBlur',{in:'SourceGraphic',stdDeviation:local.frost,result:'src',edgeMode:'duplicate'}),svgNode('feImage',{href:m.url,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'map'}),svgNode('feDisplacementMap',{in:'src',in2:'map',scale:m.scale,xChannelSelector:'R',yChannelSelector:'G'}));$('#filters').append(f);el.style.setProperty('--control-filter','url(#'+id+')');el.style.setProperty('backdrop-filter','url(#'+id+')');el.style.setProperty('-webkit-backdrop-filter','url(#'+id+')');records.set(el,{key,f})}}
-function sceneDraw(){const canvas=$('#scene');if(!canvas.getClientRects().length)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,effectiveQuality==='high'?2:1);canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const p=parameters(),kind=renderer.value,child={x:14+selected*(w-28)/3,y:23,w:(w-28)/3,h:h-46,r:20},parent={x:8,y:13,w:w-16,h:h-26,r:24};function point(x,y){if(material.value==='solid'||transparent.matches||effectiveQuality==='low')return [x,y];for(const q of [parent,child]){const v=displacement(x-q.x,y-q.y,q.w,q.h,q.r,Math.min(p.bezel,q.h/2),p.strength,kind,p.profile,p.ior);x+=v[0];y+=v[1]}return [x,y]}ctx.fillStyle='#15171c';ctx.fillRect(0,0,w,h);for(const q of [parent,child]){ctx.beginPath();ctx.roundRect(q.x,q.y,q.w,q.h,q.r);ctx.fillStyle='#b9d4ff14';ctx.fill();ctx.strokeStyle='#c9e4ff55';ctx.stroke()}ctx.lineWidth=1;for(let y=5;y<h;y+=12){ctx.beginPath();for(let x=0;x<=w;x+=2){const [a,b]=point(x,y);x?ctx.lineTo(a,b):ctx.moveTo(a,b)}ctx.strokeStyle='#c0d8ff95';ctx.stroke()}for(let x=8;x<w;x+=15){ctx.beginPath();for(let y=0;y<=h;y+=2){const [a,b]=point(x,y);y?ctx.lineTo(a,b):ctx.moveTo(a,b)}ctx.strokeStyle='#d2e6ff65';ctx.stroke()}ctx.fillStyle='#e7efff';ctx.font='10px sans-serif';ctx.fillText('ORDERED GEOMETRY · '+kind.toUpperCase(),15,h-5)}
-function schedule(){if(frame||document.hidden)return;frame=requestAnimationFrame(()=>{frame=0;applyOptics();sceneDraw();$('#map-count').value=String(records.size)})}document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}if(!document.hidden)schedule()});
+/* Source licenses included verbatim; original algorithms extracted from pinned MIT projects.\nMIT License
+
+Copyright (c) 2026 Jaume Cortés Monzón
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\nMIT License
+
+Copyright (c) 2026 Archis Vaze
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+const JCM=(()=>{const mapCache=new Map(),MAP_CACHE_SIZE=48;const svgDefs=()=>document.getElementById('filters');  function displacementMap(w, h, r, bezel) {
+    const key = w + 'x' + h + 'r' + r + 'b' + bezel;
+    if (mapCache.has(key)) {
+      const hit = mapCache.get(key);
+      mapCache.delete(key);
+      mapCache.set(key, hit);
+      return hit;
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(w, h);
+    const d = img.data;
+    const hw = w / 2;
+    const hh = h / 2;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const px = x + 0.5 - hw;
+        const py = y + 0.5 - hh;
+        const qx = Math.abs(px) - (hw - r);
+        const qy = Math.abs(py) - (hh - r);
+        let dist;
+        let nx = 0;
+        let ny = 0;
+        if (qx > 0 && qy > 0) {
+          const l = Math.hypot(qx, qy);
+          dist = r - l;
+          nx = (qx / l) * Math.sign(px);
+          ny = (qy / l) * Math.sign(py);
+        } else {
+          dist = r - Math.max(qx, qy);
+          if (qx > qy) nx = Math.sign(px);
+          else ny = Math.sign(py);
+        }
+        let mag = 0;
+        if (dist > 0 && dist < bezel) {
+          const t = 1 - dist / bezel;
+          mag = t * t;
+        }
+        const i = (y * w + x) * 4;
+        d[i] = 128 - nx * mag * 127;
+        d[i + 1] = 128 - ny * mag * 127;
+        d[i + 2] = 128;
+        d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    const url = canvas.toDataURL();
+    mapCache.set(key, url);
+    if (mapCache.size > MAP_CACHE_SIZE) mapCache.delete(mapCache.keys().next().value);
+    return url;
+  }
+
+  /**
+   * Creates the SVG filter for one element.
+   *
+   * The backdrop is displaced three times with slightly different strengths, one per colour
+   * channel, and recombined: that small split is the chromatic fringe at the edge.
+   *
+   * @param {string} id - The filter id.
+   * @return {Object} The filter element and the primitives the engine updates.
+   */
+  function createFilter(id) {
+    svgDefs().insertAdjacentHTML('beforeend',
+      '<filter id="' + id + '" x="0" y="0" width="1" height="1" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
+        '<feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>' +
+        '<feGaussianBlur in="SourceGraphic" stdDeviation="2" edgeMode="duplicate" result="src"/>' +
+        '<feDisplacementMap in="src" in2="map" xChannelSelector="R" yChannelSelector="G" result="dr"/>' +
+        '<feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>' +
+        '<feDisplacementMap in="src" in2="map" xChannelSelector="R" yChannelSelector="G" result="dg"/>' +
+        '<feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>' +
+        '<feDisplacementMap in="src" in2="map" xChannelSelector="R" yChannelSelector="G" result="db"/>' +
+        '<feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>' +
+        '<feBlend in="r" in2="g" mode="screen" result="rg"/>' +
+        '<feBlend in="rg" in2="b" mode="screen" result="rgb"/>' +
+        '<feColorMatrix in="rgb" type="saturate" values="1.8"/>' +
+      '</filter>');
+    const filter = document.getElementById(id);
+    return {
+      filter,
+      img: filter.getElementsByTagName('feImage')[0],
+      blur: filter.getElementsByTagName('feGaussianBlur')[0],
+      disp: filter.getElementsByTagName('feDisplacementMap'),
+      sat: filter.querySelector('[type="saturate"]'),
+    };
+  }
+
+return {displacementMap,createFilter}})();
+const ARCH=(()=>{        const SURFACE_FNS = {
+            convex_squircle: (x) => Math.pow(1 - Math.pow(1 - x, 4), 0.25),
+            convex_circle: (x) => Math.sqrt(1 - (1 - x) * (1 - x)),
+            concave: (x) => 1 - Math.sqrt(1 - (1 - x) * (1 - x)),
+            lip: (x) => {
+                const convex = Math.pow(1 - Math.pow(1 - Math.min(x * 2, 1), 4), 0.25);
+                const concave = 1 - Math.sqrt(1 - (1 - x) * (1 - x)) + 0.1;
+                const t = 6 * x ** 5 - 15 * x ** 4 + 10 * x ** 3;
+                return convex * (1 - t) + concave * t;
+            },
+        };
+
+        function calculateRefractionProfile(glassThickness, bezelWidth, heightFn, ior, samples) {
+            samples = samples || 128;
+            const eta = 1 / ior;
+            function refract(nx, ny) {
+                const dot = ny;
+                const k = 1 - eta * eta * (1 - dot * dot);
+                if (k < 0) return null;
+                const sq = Math.sqrt(k);
+                return [-(eta * dot + sq) * nx, eta - (eta * dot + sq) * ny];
+            }
+            const profile = new Float64Array(samples);
+            for (let i = 0; i < samples; i++) {
+                const x = i / samples;
+                const y = heightFn(x);
+                const dx = x < 1 ? 0.0001 : -0.0001;
+                const y2 = heightFn(x + dx);
+                const deriv = (y2 - y) / dx;
+                const mag = Math.sqrt(deriv * deriv + 1);
+                const ref = refract(-deriv / mag, -1 / mag);
+                if (!ref) {
+                    profile[i] = 0;
+                    continue;
+                }
+                profile[i] = ref[0] * ((y * bezelWidth + glassThickness) / ref[1]);
+            }
+            return profile;
+        }
+
+        function generateDisplacementMap(w, h, radius, bezelWidth, profile, maxDisp) {
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            const img = ctx.createImageData(w, h);
+            const d = img.data;
+            for (let i = 0; i < d.length; i += 4) {
+                d[i] = 128;
+                d[i + 1] = 128;
+                d[i + 2] = 0;
+                d[i + 3] = 255;
+            }
+
+            const r = radius,
+                rSq = r * r,
+                r1Sq = (r + 1) ** 2;
+            const rBSq = Math.max(r - bezelWidth, 0) ** 2;
+            const wB = w - r * 2,
+                hB = h - r * 2,
+                S = profile.length;
+
+            for (let y1 = 0; y1 < h; y1++) {
+                for (let x1 = 0; x1 < w; x1++) {
+                    const x = x1 < r ? x1 - r : x1 >= w - r ? x1 - r - wB : 0;
+                    const y = y1 < r ? y1 - r : y1 >= h - r ? y1 - r - hB : 0;
+                    const dSq = x * x + y * y;
+                    if (dSq > r1Sq || dSq < rBSq) continue;
+                    const dist = Math.sqrt(dSq);
+                    const fromSide = r - dist;
+                    const op = dSq < rSq ? 1 : 1 - (dist - Math.sqrt(rSq)) / (Math.sqrt(r1Sq) - Math.sqrt(rSq));
+                    if (op <= 0 || dist === 0) continue;
+                    const cos = x / dist,
+                        sin = y / dist;
+                    const bi = Math.min(((fromSide / bezelWidth) * S) | 0, S - 1);
+                    const disp = profile[bi] || 0;
+                    const dX = (-cos * disp) / maxDisp,
+                        dY = (-sin * disp) / maxDisp;
+                    const idx = (y1 * w + x1) * 4;
+                    d[idx] = (128 + dX * 127 * op + 0.5) | 0;
+                    d[idx + 1] = (128 + dY * 127 * op + 0.5) | 0;
+                }
+            }
+            ctx.putImageData(img, 0, 0);
+            return c.toDataURL();
+        }
+
+        function generateSpecularMap(w, h, radius, bezelWidth, angle) {
+            angle = angle != null ? angle : Math.PI / 3;
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            const img = ctx.createImageData(w, h);
+            const d = img.data;
+            d.fill(0);
+
+            const r = radius,
+                rSq = r * r,
+                r1Sq = (r + 1) ** 2;
+            const rBSq = Math.max(r - bezelWidth, 0) ** 2;
+            const wB = w - r * 2,
+                hB = h - r * 2;
+            const sv = [Math.cos(angle), Math.sin(angle)];
+
+            for (let y1 = 0; y1 < h; y1++) {
+                for (let x1 = 0; x1 < w; x1++) {
+                    const x = x1 < r ? x1 - r : x1 >= w - r ? x1 - r - wB : 0;
+                    const y = y1 < r ? y1 - r : y1 >= h - r ? y1 - r - hB : 0;
+                    const dSq = x * x + y * y;
+                    if (dSq > r1Sq || dSq < rBSq) continue;
+                    const dist = Math.sqrt(dSq);
+                    const fromSide = r - dist;
+                    const op = dSq < rSq ? 1 : 1 - (dist - Math.sqrt(rSq)) / (Math.sqrt(r1Sq) - Math.sqrt(rSq));
+                    if (op <= 0 || dist === 0) continue;
+                    const cos = x / dist,
+                        sin = -y / dist;
+                    const dot = Math.abs(cos * sv[0] + sin * sv[1]);
+                    const edge = Math.sqrt(Math.max(0, 1 - (1 - fromSide) ** 2));
+                    const coeff = dot * edge;
+                    const col = (255 * coeff) | 0;
+                    const alpha = (col * coeff * op) | 0;
+                    const idx = (y1 * w + x1) * 4;
+                    d[idx] = col;
+                    d[idx + 1] = col;
+                    d[idx + 2] = col;
+                    d[idx + 3] = alpha;
+                }
+            }
+            ctx.putImageData(img, 0, 0);
+            return c.toDataURL();
+        }
+
+return {SURFACE_FNS,calculateRefractionProfile,generateDisplacementMap,generateSpecularMap}})();
+function catalogLensDistance(x,y,lens){
+ const ax=x-lens.x-lens.w/2,ay=y-lens.y-lens.h/2;
+ const qx=Math.abs(ax)-(lens.w/2-lens.radius),qy=Math.abs(ay)-(lens.h/2-lens.radius);
+ const ox=Math.max(qx,0),oy=Math.max(qy,0),length=Math.hypot(ox,oy);
+ const distance=lens.radius-length-Math.min(Math.max(qx,qy),0);
+ let nx=0,ny=0;
+ if(length>0){nx=ox/length*Math.sign(ax);ny=oy/length*Math.sign(ay);}
+ else if(qx>=qy)nx=Math.sign(ax);else ny=Math.sign(ay);
+ return {distance,nx,ny,ax,ay};
+}
+function catalogGlassPoint(x,y,surfaces){
+ // Parent then child. No displacement outside the rounded shape, and no
+ // discontinuous jump at the perimeter: every path stays a single path.
+ for(const lens of surfaces){
+  if(x<=lens.x||x>=lens.x+lens.w||y<=lens.y||y>=lens.y+lens.h)continue;
+  const {distance,nx,ny,ax,ay}=catalogLensDistance(x,y,lens);
+  if(distance<=0)continue;
+  const t=Math.min(1,distance/lens.bevel);
+  // Bend into the glass instead of squeezing the entire displacement into
+  // the narrow distance to its nearest edge. The perimeter remains continuous.
+  const edge=Math.sin(Math.PI*t)*lens.strength;
+  const taper=Math.min(1,distance/(lens.bevel*.85));
+  const magnify=lens.magnify*taper;
+  const dx=-nx*edge+Math.max(-lens.strength*.8,Math.min(lens.strength*.8,ax*magnify));
+  const dy=-ny*edge+Math.max(-lens.strength*.8,Math.min(lens.strength*.8,ay*magnify));
+  let factor=1;
+  if(catalogLensDistance(x+dx,y+dy,lens).distance<.15){
+   let lo=0,hi=1;
+   for(let i=0;i<8;i++){const mid=(lo+hi)/2;if(catalogLensDistance(x+dx*mid,y+dy*mid,lens).distance>=.15)lo=mid;else hi=mid;}
+   factor=lo;
+  }
+  x+=dx*factor;y+=dy*factor;
+ }
+ return {x,y};
+}
+// One blur tier for the rail and ordinary glass, another for the nested selection.
+const catalogGlassBlur=[1.05,1.8];
+function catalogOpticalPath(points,surfaces,closed=false){
+ if(!points.length)return "";
+ const out=[],src=closed?[...points,points[0]]:points;
+ const put=p=>{const q=catalogGlassPoint(p.x,p.y,surfaces);out.push((out.length?"L":"M")+q.x.toFixed(2)+" "+q.y.toFixed(2));};
+ put(src[0]);
+ // Resolve bevel crossings even when a crack segment's endpoints lie outside a lens.
+ for(let i=1;i<src.length;i++){
+  const a=src[i-1],b=src[i],steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/2.5));
+  for(let j=1;j<=steps;j++){const t=j/steps;put({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});}
+ }
+ return out.join(" ")+(closed?" Z":"");
+}
+
+
+function parameters(){return {strength:+$('#strength').value,bezel:+$('#bezel').value,ior:+$('#ior').value,profile:$('#profile').value,frost:+$('#frost').value,thickness:+$('#thickness').value,ratio:+$('#scale-ratio').value,spec:+$('#spec').value,satSpec:+$('#spec-sat').value,chroma:+$('#chroma').value,tint:+$('#tint').value,rim:+$('#rim').value,sat:+$('#sat').value,angle:+$('#light-angle').value,shadow:+$('#inner-shadow').value,outer:+$('#outer-shadow').value,width:+$('#lens-size').value,height:+$('#lens-height').value,radius:+$('#lens-radius').value}}
+const profileKeys={squircle:'convex_squircle',circle:'convex_circle',concave:'concave',lip:'lip'};
+const referencePresets={tabs:{strength:44,bezel:26,ior:1.8,frost:1.05,thickness:40,ratio:1,spec:.4,satSpec:4,chroma:.5,tint:.08,rim:.6,sat:1.8,angle:1.0472},jcm:{strength:69,bezel:46,ior:1.8,frost:2,thickness:40,ratio:1,spec:.4,satSpec:4,chroma:.5,tint:.02,rim:.6,sat:1.8,angle:1.0472},arch:{strength:48,bezel:60,ior:3,frost:.3,thickness:80,ratio:1,spec:.5,satSpec:4,chroma:.5,tint:.06,rim:.6,sat:1.8,angle:1.0472},kube:{strength:48,bezel:30,ior:1.5,frost:0,thickness:60,ratio:1,spec:.5,satSpec:9,chroma:0,tint:.02,rim:.6,sat:1,angle:-1.0472},blur:{strength:0,bezel:22,ior:1.5,frost:2,thickness:40,ratio:1,spec:0,satSpec:1,chroma:0,tint:.08,rim:.6,sat:1,angle:1.0472}};
+const presetIds={strength:'strength',bezel:'bezel',ior:'ior',frost:'frost',thickness:'thickness',ratio:'scale-ratio',spec:'spec',satSpec:'spec-sat',chroma:'chroma',tint:'tint',rim:'rim',sat:'sat',angle:'light-angle',width:'lens-size',height:'lens-height',radius:'lens-radius',shadow:'inner-shadow',outer:'outer-shadow'};
+const savedPresets=readStorage('lg-optics-v2',{});let lastRenderer=renderer.value;
+function savePreset(){savedPresets[renderer.value]=parameters();store('lg-optics-v2',savedPresets)}
+function loadPreset(kind,reset=false){const geometry=$('#keep-geometry').checked&&!reset?{width:+$('#lens-size').value,height:+$('#lens-height').value,radius:+$('#lens-radius').value}:{};const base={width:kind==='arch'?300:kind==='kube'?210:180,height:kind==='arch'?200:kind==='kube'?150:180,radius:kind==='arch'?60:kind==='kube'?45:90,shadow:20,outer:24,profile:'squircle',...referencePresets[kind]},p=reset?base:{...base,...savedPresets[kind],...geometry};for(const [k,id] of Object.entries(presetIds))$('#'+id).value=p[k]??referencePresets[kind][k];$('#profile').value=p.profile||'squircle';const l=$('.lens');l.style.width=p.width+'px';l.style.height=p.height+'px';l.style.borderRadius=p.radius+'px';if(typeof selectWidgets!=='undefined')syncSelect($('#profile'));updateLabControls(kind)}
+function refMap(w,h,r,p,kind){const f=effectiveQuality==='balanced'?Math.min(1,96/Math.max(w,h)):1,W=Math.max(2,Math.round(w*f)),H=Math.max(2,Math.round(h*f)),R=Math.max(1,Math.min(Math.round(r*f),Math.floor(W/2),Math.floor(H/2))),B=kind==='jcm'?Math.max(1,Math.round(Math.min(p.bezel*f,W/2,H/2))):Math.max(1,Math.min(p.bezel*f,R-1,W/2-1,H/2-1));const key=[W,H,R,B,f,kind,p.profile,p.ior,p.thickness,p.angle,kind==='tabs'?p.strength:0].join('/');if(maps.has(key))return maps.get(key);let result;
+if(kind==='jcm'){result={url:JCM.displacementMap(W,H,R,B),scale:1}}
+else if(kind==='arch'||kind==='kube'){const prof=ARCH.calculateRefractionProfile(p.thickness*f,B,ARCH.SURFACE_FNS[profileKeys[p.profile]],p.ior,128),max=Math.max(...Array.from(prof).map(Math.abs))||1;result={url:ARCH.generateDisplacementMap(W,H,R,B,prof,max),spec:ARCH.generateSpecularMap(W,H,R,B*2.5,kind==='arch'&&Math.abs(p.angle-Math.PI/3)<.01?undefined:p.angle),scale:max/f}}
+else{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d'),im=ctx.createImageData(W,H),scale=2*Math.max(1,p.strength);const L={x:0,y:0,w,h,radius:r,bevel:Math.max(1,Math.min(p.bezel,w*.46,h*.46)),strength:p.strength/2,magnify:.12};for(let y=0;y<H;y++)for(let x=0;x<W;x++){const px=(x+.5)/f,py=(y+.5)/f,q=catalogGlassPoint(px,py,[L]),i=(y*W+x)*4;im.data[i]=clamp(Math.round(127.5+(q.x-px)/scale*255),0,255);im.data[i+1]=clamp(Math.round(127.5+(q.y-py)/scale*255),0,255);im.data[i+2]=128;im.data[i+3]=255}ctx.putImageData(im,0,0);result={url:cv.toDataURL(),scale}}
+maps.set(key,result);if(maps.size>64)maps.delete(maps.keys().next().value);return result}
+function magnifierMap(w,h){const key='magnify/'+w+'/'+h;if(maps.has(key))return maps.get(key);const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d'),im=ctx.createImageData(w,h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;im.data[i]=clamp(Math.round(128-(x-w/2)*.16/24*255),0,255);im.data[i+1]=clamp(Math.round(128-(y-h/2)*.16/24*255),0,255);im.data[i+2]=128;im.data[i+3]=255}ctx.putImageData(im,0,0);const url=c.toDataURL();maps.set(key,url);if(maps.size>64)maps.delete(maps.keys().next().value);return url}
+function clearOptic(el){el.style.removeProperty('backdrop-filter');el.style.removeProperty('-webkit-backdrop-filter');el.style.removeProperty('--control-filter');delete el.dataset.renderer;const rec=records.get(el);if(rec){rec.f.remove();records.delete(el)}}
+function applyOptics(){const p=parameters(),kind=renderer.value;$('#capability').textContent=svgCapable&&!transparent.matches&&effectiveQuality!=='low'?'SVG · '+kind+' · активный профиль '+effectiveQuality:'Упрощённый материал · SVG неактивен';for(const el of $$('[data-optic]')){if(!el.getClientRects().length||transparent.matches||matchMedia('(forced-colors: active)').matches||matchMedia('(prefers-contrast: more)').matches||(material.value==='solid'&&!el.classList.contains('force-glass'))||!svgCapable||effectiveQuality==='low'){clearOptic(el);continue}const w=el.offsetWidth,h=el.offsetHeight;if(w<2||h<2)continue;const sw=el.matches('.switch .thumb'),sl=el.matches('.slider-thumb'),exact=(sw||sl)&&el.closest('.slide').querySelector('.ref-control')?.checked;const k=exact?'kube':kind;if(k==='blur'){clearOptic(el);el.dataset.renderer='blur';const filter='blur('+p.frost+'px)';el.style.setProperty('--control-filter',filter);el.style.setProperty('backdrop-filter',filter);el.style.setProperty('-webkit-backdrop-filter',filter);continue}const local=exact?{...referencePresets.kube,profile:sw?'lip':'squircle',bezel:sw?30:24,thickness:sw?60:40,frost:sw?.2:0,spec:sw?.5:.4,satSpec:sw?6:7,exactScale:sw?22.26064761799501:33.55247536661358}:p;const raw=getComputedStyle(el).borderTopLeftRadius,r=Math.min(raw.endsWith('%')?parseFloat(raw)*Math.min(w,h)/100:parseFloat(raw)||0,w/2,h/2),key=[w,h,r,k,effectiveQuality,...Object.values(local)].join('/');if(records.get(el)?.key===key)continue;
+clearOptic(el);const m=refMap(w,h,r,local,k),id='optic-'+(++serial);let f;
+if(k==='jcm'){const n=JCM.createFilter(id);f=n.filter;for(const node of [f,n.img]){node.setAttribute('width',w);node.setAttribute('height',h)}n.img.setAttribute('href',m.url);n.blur.setAttribute('stdDeviation',local.frost);[1,1-.07*local.chroma,1-.14*local.chroma].forEach((a,i)=>n.disp[i].setAttribute('scale',(local.strength*a).toFixed(2)));n.sat.setAttribute('values',local.sat)}
+else{f=svgNode('filter',{id,x:0,y:0,width:w,height:h,filterUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});f.append(svgNode('feGaussianBlur',{in:'SourceGraphic',stdDeviation:local.frost,result:'blurred_source',edgeMode:'duplicate'}),svgNode('feImage',{href:m.url,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'disp_map'}),svgNode('feDisplacementMap',{in:'blurred_source',in2:'disp_map',scale:(local.exactScale??(k==='kube'&&el===lens?98.24713343067756:m.scale))*(k==='tabs'?1:local.ratio),xChannelSelector:'R',yChannelSelector:'G',result:'displaced'}));if(k==='arch'||k==='kube'){f.append(svgNode('feColorMatrix',{in:'displaced',type:'saturate',values:local.satSpec,result:'displaced_sat'}),svgNode('feImage',{href:m.spec,x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'spec_layer'}),svgNode('feComposite',{in:'displaced_sat',in2:'spec_layer',operator:'in',result:'spec_masked'}));const transfer=svgNode('feComponentTransfer',{in:'spec_layer',result:'spec_faded'});transfer.append(svgNode('feFuncA',{type:'linear',slope:local.spec}));f.append(transfer,svgNode('feBlend',{in:'spec_masked',in2:'displaced',mode:'normal',result:'with_sat'}),svgNode('feBlend',{in:'spec_faded',in2:'with_sat',mode:'normal'}))}if(k==='kube'&&el===lens){const image=svgNode('feImage',{href:magnifierMap(w,h),x:0,y:0,width:w,height:h,result:'magnifying_displacement_map'}),disp=svgNode('feDisplacementMap',{in:'SourceGraphic',in2:'magnifying_displacement_map',xChannelSelector:'R',yChannelSelector:'G',scale:24,result:'magnified_source'});f.firstElementChild.setAttribute('in','magnified_source');f.prepend(image,disp)}$('#filters').append(f)}
+el.dataset.renderer=k;el.style.setProperty('--control-filter','url(#'+id+')');el.style.setProperty('backdrop-filter','url(#'+id+')');el.style.setProperty('-webkit-backdrop-filter','url(#'+id+')');records.set(el,{key,f})}
+const l=$('.lens');for(const [n,v] of [['tint',p.tint],['rim',p.rim],['shadow',p.shadow+'px'],['outer',p.outer+'px']])l.style.setProperty('--lab-'+n,v)}
+function sceneDraw(){const canvas=$('#scene');if(!canvas.getClientRects().length)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio||1,effectiveQuality==='high'?2:1);canvas.width=w*dpr;canvas.height=h*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);const p=parameters(),kind=renderer.value,child={x:14+selected*(w-28)/3,y:23,w:(w-28)/3,h:h-46,r:20},parent={x:8,y:13,w:w-16,h:h-26,r:24};function point(x,y){if(material.value==='solid'||transparent.matches||effectiveQuality==='low')return [x,y];for(const q of [parent,child]){if(kind==='tabs'){const z=catalogGlassPoint(x,y,[{...q,radius:q.r,bevel:Math.min(p.bezel,q.h*.46),strength:q===parent?22:30,magnify:q===parent?.12:.19}]);x=z.x;y=z.y}else{const v=displacement(x-q.x,y-q.y,q.w,q.h,q.r,Math.min(p.bezel,q.h/2),p.strength,kind,p.profile,p.ior);x+=v[0];y+=v[1]}}return [x,y]}ctx.fillStyle='#15171c';ctx.fillRect(0,0,w,h);for(const q of [parent,child]){ctx.beginPath();ctx.roundRect(q.x,q.y,q.w,q.h,q.r);ctx.fillStyle='#b9d4ff14';ctx.fill();ctx.strokeStyle='#c9e4ff55';ctx.stroke()}ctx.lineWidth=1;for(let y=5;y<h;y+=12){ctx.beginPath();for(let x=0;x<=w;x+=2){const [a,b]=point(x,y);x?ctx.lineTo(a,b):ctx.moveTo(a,b)}ctx.strokeStyle='#c0d8ff95';ctx.stroke()}for(let x=8;x<w;x+=15){ctx.beginPath();for(let y=0;y<=h;y+=2){const [a,b]=point(x,y);y?ctx.lineTo(a,b):ctx.moveTo(a,b)}ctx.strokeStyle='#d2e6ff65';ctx.stroke()}ctx.fillStyle='#e7efff';ctx.font='10px sans-serif';ctx.fillText('ORDERED GEOMETRY · '+kind.toUpperCase(),15,h-5)}
+function schedule(){if(frame||document.hidden)return;frame=requestAnimationFrame(()=>{frame=0;applyOptics();sceneDraw();drawLiveLayer();$('#map-count').value=String(records.size)})}document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){cancelAnimationFrame(frame);frame=0}if(!document.hidden)schedule()});
 window.addEventListener('resize',schedule);const obs=new ResizeObserver(schedule);$$('[data-optic],#scene').forEach(e=>obs.observe(e));$$('.demo-controls input,.demo-controls select').forEach(e=>e.addEventListener('input',schedule));
 document.addEventListener('pointermove',e=>{const el=e.target.closest('.glass');if(!el)return;const b=el.getBoundingClientRect();el.style.setProperty('--lx',((e.clientX-b.left)/b.width*100)+'%');el.style.setProperty('--ly',((e.clientY-b.top)/b.height*100)+'%')},{passive:true});
 const lens=$('.lens'),lab=$('#lab');function moveLens(x,y){lens.style.left=clamp(x,lens.offsetWidth/2,Math.max(lens.offsetWidth/2,lab.clientWidth-lens.offsetWidth/2))+'px';lens.style.top=clamp(y,lens.offsetHeight/2,Math.max(lens.offsetHeight/2,lab.clientHeight-lens.offsetHeight/2))+'px'}
@@ -390,13 +926,13 @@ const closePatterns={"main":[["M0 0 -12 -9 -24 -8 -34 -19 -48 -23 -58 -36",0],["
 function createCracks(){cracks.replaceChildren();const origin=svgNode('g',{transform:'translate(271 28) scale(.67)'});const defs=svgNode('defs',{}),g1=svgNode('radialGradient',{id:'guide-crack-rim',gradientUnits:'userSpaceOnUse',cx:0,cy:0,r:175});for(const [off,color,opacity] of [[0,'#f2f7ff',.85],[.45,'#cad9ed',.65],[1,'#91a9c8',.14]])g1.append(svgNode('stop',{offset:off,'stop-color':color,'stop-opacity':opacity}));defs.append(g1);cracks.append(defs);origin.setAttribute('stroke','url(#guide-crack-rim)');for(const [kind,arr] of Object.entries(closePatterns))for(const [d,delay] of arr){const p=svgNode('path',{d,pathLength:1,class:'crack-'+kind});p.style.setProperty('--delay',delay+'s');origin.append(p)}for(let i=0;i<10;i++){const angle=.25+(i+.5)*3.65/10+(Math.random()-.5)*.24,x=Math.cos(angle)*(13+Math.random()*9),y=Math.sin(angle)*(13+Math.random()*9),size=1.5+Math.random()*2,chip=svgNode('path',{d:'M'+x+' '+y+'l'+size+' -1 -1 '+size+'z',class:'chip-particle',fill:'#d9e8fb',stroke:'none'});chip.style.setProperty('--dx',Math.cos(angle)*(9+Math.random()*20)+'px');chip.style.setProperty('--dy',Math.sin(angle)*(9+Math.random()*20)+'px');chip.style.setProperty('--particle-alpha',String(.4+Math.random()*.4));chip.style.setProperty('--delay',(.32+Math.random()*.12)+'s');origin.append(chip)}cracks.append(origin)}
 createCracks();
 function fstate(s){fw.dataset.fracture=s;$('#fracture-status').textContent=({idle:'Покой',strike:'Рост трещин',hold:'Удержание · напряжение',heal:'Заживление',burst:'Закрытие / завершение'})[s]}
-fc.addEventListener('pointerenter',()=>{if(fw.dataset.window==='closed')return;clearTimeout(fractureTimer);if(fw.dataset.fracture==='idle')createCracks();fstate('strike');fractureTimer=setTimeout(()=>fstate('hold'),1560);pulse(fractureStage)});function heal(){clearTimeout(fractureTimer);if(fw.dataset.window==='open'){fstate('heal');fractureTimer=setTimeout(()=>fstate('idle'),700)}}fc.addEventListener('pointerleave',heal);fc.addEventListener('pointercancel',heal);fc.onclick=()=>{clearTimeout(fractureTimer);clearTimeout(closeTimer);fstate('burst');fw.dataset.window='closed';fw.inert=true;fractureStage.querySelector('[data-open]').focus()};fractureStage.querySelector('[data-open]').onclick=()=>{clearTimeout(fractureTimer);clearTimeout(closeTimer);fw.dataset.window='open';fw.inert=false;fstate('idle');createCracks();schedule()};
+function oldFractureEnter(){if(fw.dataset.window==='closed')return;clearTimeout(fractureTimer);if(fw.dataset.fracture==='idle')createCracks();fstate('strike');fractureTimer=setTimeout(()=>fstate('hold'),1560);pulse(fractureStage)}function heal(){clearTimeout(fractureTimer);if(fw.dataset.window==='open'){fstate('heal');fractureTimer=setTimeout(()=>fstate('idle'),700)}}fractureStage.querySelector('[data-open]').onclick=()=>{clearTimeout(fractureTimer);clearTimeout(closeTimer);fw.dataset.window='open';fw.inert=false;fstate('idle');createCracks();schedule()};
 const demoWindow=$('#demo-window');function closeWindow(){demoWindow.dataset.window='closed';demoWindow.inert=true;$('#open-window').focus()}$('#open-window').onclick=()=>{demoWindow.dataset.window='open';demoWindow.inert=false;demoWindow.querySelector('.close').focus();schedule()};demoWindow.querySelector('.close').onclick=closeWindow;$('#done').onclick=closeWindow;
 const sw=$('#switch');sw.onclick=()=>{const on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));$('#switch-status').textContent=on?'Включён':'Выключен';pulse(sw.closest('.stage'))};
 const range=$('#slider');function sliderUpdate(){const v=+range.value;$('#slider-visual').style.setProperty('--pct',v+'%');$('#slider-visual').style.setProperty('--v',v/100);$('#slider-value').value=v+'%'}range.addEventListener('input',sliderUpdate);sliderUpdate();
 const search=$('#search-wrap'),si=$('#search-input'),sc=$('#search-clear');function openSearch(){search.classList.add('expanded');si.tabIndex=0;sc.tabIndex=0;si.focus()}function closeSearch(){search.classList.remove('expanded');si.tabIndex=-1;sc.tabIndex=-1;$('#search-open').focus();$('#search-open').blur()}$('#search-open').onclick=openSearch;sc.onclick=()=>{si.value='';si.focus()};search.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeSearch()}});search.addEventListener('focusout',e=>{if(!search.contains(e.relatedTarget)){search.classList.remove('expanded');si.tabIndex=-1;sc.tabIndex=-1}});
 $('#comment').onclick=()=>{const s=slides[current],n=notes[s.dataset.id]||{};$('#note-title').textContent='Заметка · '+s.querySelector('h1,h2').textContent;$('#note-text').value=n.text||'';$('#verdict').value=n.verdict||'pending';$('#notes').showModal();syncSelect($('#verdict'))};$('#save-note').onclick=()=>{const s=slides[current];notes[s.dataset.id]={text:$('#note-text').value,verdict:$('#verdict').value,renderer:renderer.value,motion:motion.value,material:material.value};const ok=store('lg-review-v1',notes);$('#notes').close();setActionLabel($('#comment'),ok?'Заметка сохранена':'Заметка в этой сессии','note');setTimeout(()=>setActionLabel($('#comment'),'Заметка к слайду','note'),1600)};
-function report(){return '# Liquid Glass Design Guide 0.3.0 — review\n\n'+slides.filter(s=>notes[s.dataset.id]).map(s=>{const n=notes[s.dataset.id];return '## '+s.dataset.id+' — '+s.querySelector('h1,h2').textContent+'\n\n'+n.verdict+' · '+n.renderer+' / '+n.motion+' / '+n.material+'\n\n'+n.text}).join('\n\n')}
+function report(){return '# Liquid Glass Design Guide 0.4.0 — review\n\n'+slides.filter(s=>notes[s.dataset.id]).map(s=>{const n=notes[s.dataset.id];return '## '+s.dataset.id+' — '+s.querySelector('h1,h2').textContent+'\n\n'+n.verdict+' · '+n.renderer+' / '+n.motion+' / '+n.material+'\n\n'+n.text}).join('\n\n')}
 $('#export-review').onclick=()=>{const url=URL.createObjectURL(new Blob([report()],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='liquid-glass-review.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('#copy-review').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('#review-status').textContent='Markdown скопирован'}catch{$('#review-status').textContent='Буфер недоступен, скачай файл'}};
 
 const platformNames={windows:'Windows',macos:'macOS',ios:'iOS',android:'Android',web:'Web'};let platformCount=0;const platformFrame=$('.platform-frame');
@@ -429,10 +965,10 @@ $$('.window .close').forEach(el=>setArt(el,'close'));$$('[data-art]').forEach(el
 setArt($('#search-clear'),'close');$$('.top .chip,.bottom .chip,.bottom .nav-btn').forEach(el=>{el.classList.add('force-glass');el.dataset.optic=''});setArt($('#prev'),'back');setArt($('#next'),'chevron');setArt($('#theme'),'sun');prependArt($('#contents'),'settings');prependArt($('#comment'),'note');prependArt($('#export-review'),'download');prependArt($('#copy-review'),'copy');$$('[data-close-dialog]').forEach(b=>{b.setAttribute('aria-label','Закрыть');setArt(b,'close')});
 const tocIcons=['layers','solid','preview','layers','motion','preview','close','settings','settings','motion','preview','web','worker','health','settings','file','check','json','note'];$$('.toc-list button').forEach((b,i)=>{const label=slides[i].querySelector('h1,h2').textContent;b.replaceChildren();prependArt(b,tocIcons[i]);const t=document.createElement('span');t.className='toc-title';t.textContent=label;const n=document.createElement('span');n.className='toc-num';n.textContent=String(i+1).padStart(2,'0');b.append(t,n);b.style.setProperty('--row-i',i);b.setAttribute('aria-label',n.textContent+' · '+label)});
 const selectWidgets=new Map();let activeMenu=null;
-function closeGlassMenus(returnFocus=false){if(!activeMenu)return;const w=activeMenu;w.menu.hidden=true;w.trigger.setAttribute('aria-expanded','false');activeMenu=null;if(returnFocus)w.trigger.focus()}
+function closeGlassMenus(returnFocus=false){if(!activeMenu)return;const w=activeMenu;w.menu.hidden=true;schedule();w.trigger.setAttribute('aria-expanded','false');activeMenu=null;if(returnFocus)w.trigger.focus()}
 function syncSelect(el){const w=selectWidgets.get(el);if(!w)return;w.value.textContent=el.selectedOptions[0]?.textContent||'';w.trigger.setAttribute('aria-label',({renderer:'Оптика',motion:'Движение',material:'Материал',quality:'Графика',profile:'Профиль',verdict:'Оценка'})[el.id]+': '+w.value.textContent);w.menu.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-selected',String(i===el.selectedIndex)))}
-function openGlassMenu(w){if(activeMenu===w){closeGlassMenus();return}closeGlassMenus();activeMenu=w;w.menu.hidden=false;w.trigger.setAttribute('aria-expanded','true');syncSelect(w.el);const r=w.trigger.getBoundingClientRect(),m=w.menu.getBoundingClientRect();w.menu.style.left=clamp(r.left,12,Math.max(12,innerWidth-m.width-12))+'px';w.menu.style.top=(r.bottom+m.height+10>innerHeight?Math.max(10,r.top-m.height-7):r.bottom+7)+'px';w.menu.querySelector('[aria-selected=true]')?.focus()}
-function enhanceSelect(el,k){el.classList.add('enhanced-select');el.hidden=true;const trigger=document.createElement('button');trigger.type='button';trigger.className='glass glass-select force-glass';trigger.dataset.optic='';trigger.setAttribute('aria-label',({renderer:'Оптика',motion:'Движение',material:'Материал',quality:'Графика',profile:'Оптический профиль',verdict:'Оценка'})[el.id]||el.id);trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');const id='menu-'+el.id;trigger.setAttribute('aria-controls',id);prependArt(trigger,k);const value=document.createElement('span');trigger.append(value);trigger.insertAdjacentHTML('beforeend',artwork('down').replace('<svg ','<svg class="select-arrow" '));const menu=document.createElement('div');menu.id=id;menu.className='glass-popover';menu.hidden=true;menu.setAttribute('role','listbox');menu.setAttribute('aria-label',el.closest('label')?.textContent.trim().split('\n')[0]||el.id);const host=el.closest('dialog')||document.body;host.append(menu);const w={el,trigger,value,menu};selectWidgets.set(el,w);for(const [i,opt] of [...el.options].entries()){const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.textContent=opt.textContent;b.onclick=()=>{el.selectedIndex=i;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));syncSelect(el);closeGlassMenus(true)};menu.append(b)}el.after(trigger);trigger.onclick=e=>{e.preventDefault();openGlassMenu(w)};trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openGlassMenu(w)}});menu.addEventListener('keydown',e=>{const list=[...menu.children],i=list.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeGlassMenus(true)}if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();list[e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus()}});el.addEventListener('change',()=>syncSelect(el));syncSelect(el)}
+function openGlassMenu(w){if(activeMenu===w){closeGlassMenus();return}closeGlassMenus();activeMenu=w;w.menu.hidden=false;w.trigger.setAttribute('aria-expanded','true');syncSelect(w.el);const r=w.trigger.getBoundingClientRect(),m=w.menu.getBoundingClientRect();w.menu.style.left=clamp(r.left,12,Math.max(12,innerWidth-m.width-12))+'px';w.menu.style.top=(r.bottom+m.height+10>innerHeight?Math.max(10,r.top-m.height-7):r.bottom+7)+'px';w.menu.querySelector('[aria-selected=true]')?.focus();schedule()}
+function enhanceSelect(el,k){el.classList.add('enhanced-select');el.hidden=true;const trigger=document.createElement('button');trigger.type='button';trigger.className='glass glass-select force-glass';trigger.dataset.optic='';trigger.setAttribute('aria-label',({renderer:'Оптика',motion:'Движение',material:'Материал',quality:'Графика',profile:'Оптический профиль',verdict:'Оценка'})[el.id]||el.id);trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');const id='menu-'+el.id;trigger.setAttribute('aria-controls',id);prependArt(trigger,k);const value=document.createElement('span');trigger.append(value);trigger.insertAdjacentHTML('beforeend',artwork('down').replace('<svg ','<svg class="select-arrow" '));const menu=document.createElement('div');menu.id=id;menu.className='glass-popover glass force-glass';menu.dataset.optic='';menu.hidden=true;menu.setAttribute('role','listbox');menu.setAttribute('aria-label',el.closest('label')?.textContent.trim().split('\n')[0]||el.id);const host=el.closest('dialog')||document.body;host.append(menu);const w={el,trigger,value,menu};selectWidgets.set(el,w);for(const [i,opt] of [...el.options].entries()){const b=document.createElement('button');b.type='button';b.setAttribute('role','option');b.textContent=opt.textContent;b.onclick=()=>{el.selectedIndex=i;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));syncSelect(el);closeGlassMenus(true)};menu.append(b)}el.after(trigger);trigger.onclick=e=>{e.preventDefault();openGlassMenu(w)};trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openGlassMenu(w)}});menu.addEventListener('keydown',e=>{const list=[...menu.children],i=list.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeGlassMenus(true)}if(['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();list[e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length].focus()}});el.addEventListener('change',()=>syncSelect(el));syncSelect(el)}
 for(const [id,k] of [['renderer','layers'],['motion','motion'],['material','solid'],['quality','settings'],['profile','layers'],['verdict','note']])enhanceSelect($('#'+id),k);document.addEventListener('pointerdown',e=>{if(activeMenu&&!activeMenu.menu.contains(e.target)&&!activeMenu.trigger.contains(e.target))closeGlassMenus()});window.addEventListener('resize',()=>closeGlassMenus());$$('dialog').forEach(d=>d.addEventListener('close',()=>closeGlassMenus()));
 function setActionLabel(el,label,icon){let span=el.querySelector(':scope > .action-label');if(!span){for(const node of [...el.childNodes])if(node.nodeType===Node.TEXT_NODE)node.remove();span=document.createElement('span');span.className='action-label';el.append(span)}if(icon&&!el.querySelector(':scope > svg'))prependArt(el,icon);span.textContent=label;decorateAction(el)}
 function decorateAction(el){if(el.querySelector('.flow-star-shine')||el.matches('.icon-button,.switch,.close,.lens'))return;el.classList.add('flow-glass-action');const shine=document.createElement('span'),sweep=document.createElement('span');shine.className='flow-star-shine';sweep.className='flow-star-sweep';shine.setAttribute('aria-hidden','true');sweep.setAttribute('aria-hidden','true');el.prepend(shine,sweep);let raf=0,p=null;el.addEventListener('pointermove',e=>{if(reduced.matches||motion.value==='calm'||e.pointerType==='touch')return;p=[e.clientX,e.clientY];if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!p)return;const r=el.getBoundingClientRect();shine.style.transform='translate3d('+Math.round(p[0]-r.left-90)+'px,'+Math.round(p[1]-r.top-48)+'px,0)';el.classList.add('flow-star-hover')})},{passive:true});function reset(){if(raf)cancelAnimationFrame(raf);raf=0;p=null;el.classList.remove('flow-star-hover')}el.addEventListener('pointerleave',reset);el.addEventListener('pointercancel',reset)}
@@ -440,6 +976,198 @@ $$('button.chip,button.nav-btn,.glass-select,.toc-list button').forEach(decorate
 function applySwitch(on){sw.setAttribute('aria-checked',String(on));$('#switch-status').textContent=on?'Включён':'Выключен';pulse(sw.closest('.stage'));schedule()}
 let switchDrag=null,switchSuppress=false;function switchActive(on){sw.dataset.active=String(on||$('#force-switch').checked);schedule()}$('#force-switch').onchange=()=>switchActive(false);sw.onclick=()=>{if(switchSuppress){switchSuppress=false;return}applySwitch(sw.getAttribute('aria-checked')!=='true')};sw.addEventListener('pointerdown',e=>{if(e.button!==0)return;switchSuppress=false;switchDrag={id:e.pointerId,x:e.clientX,move:false};sw.setPointerCapture(e.pointerId);switchActive(true)});sw.addEventListener('pointermove',e=>{if(!switchDrag)return;const r=sw.getBoundingClientRect();if(Math.abs(e.clientX-switchDrag.x)>4){switchDrag.move=true;sw.dataset.drag='true';sw.style.setProperty('--switch-x',clamp(e.clientX-r.left,51,109)+'px')}});function finishSwitch(e,cancel=false){if(!switchDrag)return;const r=sw.getBoundingClientRect(),moved=switchDrag.move;switchDrag=null;delete sw.dataset.drag;sw.style.removeProperty('--switch-x');switchActive(false);if(cancel){switchSuppress=true;return}if(moved){switchSuppress=true;applySwitch(e.clientX-r.left>r.width/2)}}sw.addEventListener('pointerup',e=>finishSwitch(e));sw.addEventListener('pointercancel',e=>finishSwitch(e,true));sw.addEventListener('lostpointercapture',e=>finishSwitch(e,true));
 const sv=$('#slider-visual');let sliderPointer=null;function sliderActive(on){sv.dataset.active=String(on||$('#force-slider').checked);schedule()}$('#force-slider').onchange=()=>sliderActive(false);function sliderAt(e){const r=sv.getBoundingClientRect();range.value=String(Math.round(clamp((e.clientX-r.left)/r.width,0,1)*100));sliderUpdate()}range.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();range.focus();sliderPointer=e.pointerId;range.setPointerCapture(e.pointerId);sliderActive(true);sliderAt(e)});range.addEventListener('pointermove',e=>{if(sliderPointer===e.pointerId)sliderAt(e)});range.addEventListener('pointerup',e=>{if(sliderPointer===e.pointerId){sliderAt(e);sliderPointer=null;sliderActive(false)}});for(const n of ['pointercancel','lostpointercapture'])range.addEventListener(n,()=>{sliderPointer=null;sliderActive(false)});range.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))sliderActive(true)});range.addEventListener('keyup',()=>sliderActive(false));range.addEventListener('blur',()=>sliderActive(false));
+
+function installReferenceClose(host,closeButton,finish){const dialog=host;const closeReduced=()=>reduced.matches||motion.value==='calm'||effectiveQuality==='low';const svg=(unused,cls)=>svgNode('svg',{class:cls});  function iosCloseArt(){
+    const art=svg("apps","ios-close-art");art.setAttribute("viewBox","0 0 36 36");
+    art.innerHTML='<defs><linearGradient id="ios-close-metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2f5fc"/><stop offset=".5" stop-color="#b9c9dd"/><stop offset="1" stop-color="#78889e"/></linearGradient></defs><g class="ios-close-orbit"><circle cx="18" cy="18" r="13" pathLength="1" fill="none" stroke="#adbed7" stroke-width=".8" stroke-dasharray=".19 .81" stroke-linecap="round"/><circle cx="18" cy="18" r="10.8" pathLength="1" fill="none" stroke="#d7e5f7" stroke-width=".6" stroke-dasharray=".12 .88" stroke-dashoffset="-.5"/></g><g class="ios-close-pressure" fill="none" stroke="#cddff8" stroke-linecap="round"><circle cx="18" cy="18" r="8.5" stroke-width=".8" pathLength="1" stroke-dasharray=".16 .09 .12 .13 .16 .09 .12 .13"/><circle cx="18" cy="18" r="12" stroke-width=".55" opacity=".5"/></g><g class="ios-close-cross" fill="none" stroke-linecap="round"><path class="ios-close-arm arm-a" d="M11 11 25 25" stroke="#526072" stroke-width="4.3"/><path class="ios-close-arm arm-b" d="M25 11 11 25" stroke="#526072" stroke-width="4.3"/><path class="ios-close-arm arm-a" d="M11 10.7 25 24.7" stroke="url(#ios-close-metal)" stroke-width="2.55"/><path class="ios-close-arm arm-b" d="M25 10.7 11 24.7" stroke="url(#ios-close-metal)" stroke-width="2.55"/></g><g class="ios-close-flare" fill="#dbe9fc" stroke="none"><path d="m28 6 .8 2.2L31 9l-2.2.8L28 12l-.8-2.2L25 9l2.2-.8z"/><circle cx="7" cy="26" r="1"/></g><g class="ios-close-fragments" fill="#dce8f8" stroke="none"><rect x="10.15" y="10.57" width="2.9" height="1.8" rx=".45" transform="rotate(45 11.4 11.4)" fill="#f5f9ff" style="--dx:-16.0px;--dy:-32.8px;--lag:0ms"/><rect x="11.80" y="12.22" width="2.45" height="1.55" rx=".45" transform="rotate(45 13.05 13.05)" fill="#c5d7ee" style="--dx:-27.6px;--dy:-15.0px;--lag:8ms"/><rect x="13.45" y="13.87" width="2.45" height="1.55" rx=".45" transform="rotate(45 14.7 14.7)" fill="#91a9c5" style="--dx:-20.3px;--dy:-16.1px;--lag:16ms"/><rect x="15.10" y="15.52" width="2.9" height="1.8" rx=".45" transform="rotate(45 16.35 16.35)" fill="#f5f9ff" style="--dx:-13.0px;--dy:-17.2px;--lag:0ms"/><rect x="16.75" y="17.17" width="2.45" height="1.55" rx=".45" transform="rotate(45 18 18)" fill="#c5d7ee" style="--dx:18.3px;--dy:5.7px;--lag:8ms"/><rect x="18.40" y="18.82" width="2.45" height="1.55" rx=".45" transform="rotate(45 19.65 19.65)" fill="#91a9c5" style="--dx:6.7px;--dy:23.5px;--lag:16ms"/><rect x="20.05" y="20.47" width="2.9" height="1.8" rx=".45" transform="rotate(45 21.3 21.3)" fill="#f5f9ff" style="--dx:14.0px;--dy:22.4px;--lag:0ms"/><rect x="21.70" y="22.12" width="2.45" height="1.55" rx=".45" transform="rotate(45 22.95 22.95)" fill="#c5d7ee" style="--dx:21.3px;--dy:21.3px;--lag:8ms"/><rect x="23.35" y="23.77" width="2.45" height="1.55" rx=".45" transform="rotate(45 24.6 24.6)" fill="#91a9c5" style="--dx:28.6px;--dy:20.2px;--lag:16ms"/><rect x="10.15" y="23.77" width="2.9" height="1.8" rx=".45" transform="rotate(-45 11.4 24.6)" fill="#f5f9ff" style="--dx:-26.5px;--dy:22.3px;--lag:0ms"/><rect x="11.80" y="22.12" width="2.45" height="1.55" rx=".45" transform="rotate(-45 13.05 22.95)" fill="#c5d7ee" style="--dx:-27.6px;--dy:15.0px;--lag:8ms"/><rect x="13.45" y="20.47" width="2.45" height="1.55" rx=".45" transform="rotate(-45 14.7 21.3)" fill="#91a9c5" style="--dx:-9.8px;--dy:26.6px;--lag:16ms"/><rect x="15.10" y="18.82" width="2.9" height="1.8" rx=".45" transform="rotate(-45 16.35 19.65)" fill="#f5f9ff" style="--dx:-10.9px;--dy:19.3px;--lag:0ms"/><rect x="16.75" y="17.17" width="2.45" height="1.55" rx=".45" transform="rotate(-45 18 18)" fill="#c5d7ee" style="--dx:12.0px;--dy:-12.0px;--lag:8ms"/><rect x="18.40" y="15.52" width="2.45" height="1.55" rx=".45" transform="rotate(-45 19.65 16.35)" fill="#91a9c5" style="--dx:10.9px;--dy:-19.3px;--lag:16ms"/><rect x="20.05" y="13.87" width="2.9" height="1.8" rx=".45" transform="rotate(-45 21.3 14.7)" fill="#f5f9ff" style="--dx:9.8px;--dy:-26.6px;--lag:0ms"/><rect x="21.70" y="12.22" width="2.45" height="1.55" rx=".45" transform="rotate(-45 22.95 13.05)" fill="#c5d7ee" style="--dx:27.6px;--dy:-15.0px;--lag:8ms"/><rect x="23.35" y="10.57" width="2.45" height="1.55" rx=".45" transform="rotate(-45 24.6 11.4)" fill="#91a9c5" style="--dx:26.5px;--dy:-22.3px;--lag:16ms"/><circle cx="21.00" cy="18.00" r="1.1" fill="#e1edff" style="--dx:18.0px;--dy:0.0px;--lag:0ms"/><circle cx="20.60" cy="19.50" r="0.65" fill="#e1edff" style="--dx:19.1px;--dy:11.0px;--lag:6ms"/><circle cx="19.50" cy="20.60" r="0.65" fill="#e1edff" style="--dx:13.0px;--dy:22.5px;--lag:12ms"/><circle cx="18.00" cy="21.00" r="1.1" fill="#e1edff" style="--dx:0.0px;--dy:30.0px;--lag:18ms"/><circle cx="16.50" cy="20.60" r="0.65" fill="#e1edff" style="--dx:-9.0px;--dy:15.6px;--lag:0ms"/><circle cx="15.40" cy="19.50" r="0.65" fill="#e1edff" style="--dx:-19.1px;--dy:11.0px;--lag:6ms"/><circle cx="15.00" cy="18.00" r="1.1" fill="#e1edff" style="--dx:-26.0px;--dy:0.0px;--lag:12ms"/><circle cx="15.40" cy="16.50" r="0.65" fill="#e1edff" style="--dx:-26.0px;--dy:-15.0px;--lag:18ms"/><circle cx="16.50" cy="15.40" r="0.65" fill="#e1edff" style="--dx:-9.0px;--dy:-15.6px;--lag:0ms"/><circle cx="18.00" cy="15.00" r="1.1" fill="#e1edff" style="--dx:-0.0px;--dy:-22.0px;--lag:6ms"/><circle cx="19.50" cy="15.40" r="0.65" fill="#e1edff" style="--dx:13.0px;--dy:-22.5px;--lag:12ms"/><circle cx="20.60" cy="16.50" r="0.65" fill="#e1edff" style="--dx:26.0px;--dy:-15.0px;--lag:18ms"/></g>';
+    const fracture=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    fracture.setAttribute("class","ios-glass-fracture");
+    fracture.setAttribute("viewBox","-300 -88 390 388");
+    fracture.setAttribute("aria-hidden","true");fracture.setAttribute("focusable","false");
+    // All coordinates originate at the close button's optical center, in CSS pixels.
+    const cracks=[
+      ["M0 0 -12 -9 -24 -8 -34 -19 -48 -23 -58 -36",0],
+      ["M0 0 -15 5 -25 2 -40 13 -57 10 -76 24 -99 20 -120 34",.025],
+      ["M0 0 -8 16 -18 25 -15 37 -31 55 -34 75 -48 88",.045],
+      ["M0 0 7 15 3 27 15 39 11 55 24 76",.065],
+      ["M0 0 12 -5 22 -17 34 -20 43 -33",.035],
+      ["M0 0 -3 -12 3 -23 -4 -36",.05]
+    ];
+    const branches=[
+      ["M-34 -19 -39 -9 -53 -4",.15],
+      ["M-40 13 -46 28 -65 37 -71 49",.14],
+      ["M-76 24 -85 13 -99 7",.19],
+      ["M-31 55 -49 58 -62 69",.18],
+      ["M-15 37 -5 43 -7 57",.16],
+      ["M15 39 29 44 35 58",.18],
+      ["M-24 -8 -31 0",.12]
+    ];
+    const impact=[
+      ["M-120 34 -142 22 -165 37 -190 29 -218 46 -252 40 -290 60",0],
+      ["M-48 88 -60 113 -55 140 -76 168 -69 199 -96 237 -109 278",.015],
+      ["M-71 49 -88 63 -107 60 -126 82 -155 87 -181 107",.025],
+      ["M24 76 17 104 32 131 25 163 43 198",.02],
+      ["M-58 -36 -87 -39 -108 -57 -140 -55",.03],
+      ["M-165 37 -172 12 -196 1",.045],
+      ["M-76 168 -110 163 -130 184 -157 177",.045]
+    ];
+    const lines=(items,kind)=>items.map(([d,delay],i)=>'<path class="glass-crack '+kind+'" d="'+d+'" pathLength="1" style="--lag:'+delay+'s;--stress-phase:'+(i*.23).toFixed(2)+'s;--stress-period:'+(2.1+(i%4)*.37).toFixed(2)+'s"/>').join("");
+    fracture.innerHTML='<defs><radialGradient id="ios-fracture-light" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="155"><stop stop-color="#f2f7ff" stop-opacity=".85"/><stop offset=".45" stop-color="#cad9ed" stop-opacity=".65"/><stop offset="1" stop-color="#91a9c8" stop-opacity=".14"/></radialGradient><radialGradient id="ios-fracture-impact" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="295"><stop stop-color="#e6efff" stop-opacity=".78"/><stop offset=".55" stop-color="#b5c8e1" stop-opacity=".45"/><stop offset="1" stop-color="#a7bddb" stop-opacity=".06"/></radialGradient></defs>'+
+      '<g class="glass-crack-network" stroke="url(#ios-fracture-light)">'+lines(cracks,"crack-main")+lines(branches,"crack-branch")+'</g>'+
+      '<g class="glass-crack-impact" stroke="url(#ios-fracture-impact)">'+lines(impact,"crack-impact")+'</g>'+
+      '<g class="glass-hover-chips" fill="#dbe8f9"></g>';
+    closeButton.classList.remove("ios-close-striking","ios-close-healing");
+    closeButton.replaceChildren(fracture,art);
+  }
+  // Randomize only the small hover chips, not the crack network or the click fragments.
+  function scatterHoverChips(){
+    const group=closeButton.querySelector(".glass-hover-chips");
+    if(!group)return;
+    const ns="http://www.w3.org/2000/svg",random=(min,max)=>min+Math.random()*(max-min);
+    const count=8+Math.floor(Math.random()*4),phase=random(-.18,.18),chips=[];
+    for(let i=0;i<count;i++){
+      // Spread over the visible glass below and to the left of the corner.
+      const angle=.24+phase+(i+.5)*3.65/count+random(-.16,.16);
+      const ux=Math.cos(angle),uy=Math.sin(angle),radius=random(12,23),size=random(1.4,3.8);
+      const x=ux*radius,y=uy*radius,travel=random(9,24),side=random(-5,5);
+      const chip=document.createElementNS(ns,i%4===0?"circle":"path");
+      if(i%4===0){
+        chip.setAttribute("cx",x.toFixed(2));chip.setAttribute("cy",y.toFixed(2));chip.setAttribute("r",(size*.32).toFixed(2));
+      }else{
+        const a=angle+random(-1.1,1.1),vx=Math.cos(a)*size,vy=Math.sin(a)*size;
+        chip.setAttribute("d","M"+x.toFixed(2)+" "+y.toFixed(2)+"l"+vx.toFixed(2)+" "+vy.toFixed(2)+" "+(-vx*.62-vy*.58).toFixed(2)+" "+(-vy*.62+vx*.58).toFixed(2)+"z");
+      }
+      chip.setAttribute("fill",["#e9f2ff","#c5d8ef","#dce8f9"][i%3]);
+      chip.style.setProperty("--dx",(ux*travel-uy*side).toFixed(2)+"px");
+      chip.style.setProperty("--dy",(uy*travel+ux*side).toFixed(2)+"px");
+      chip.style.setProperty("--lag",random(.32,.43).toFixed(3)+"s");
+      chip.style.setProperty("--chip-opacity",random(.48,.83).toFixed(2));
+      chip.style.setProperty("--tremor-x",random(-2.2,2.2).toFixed(2)+"px");
+      chip.style.setProperty("--tremor-y",random(-2.2,2.2).toFixed(2)+"px");
+      chip.style.setProperty("--tremor-turn",random(-13,13).toFixed(2)+"deg");
+      chip.style.setProperty("--stress-phase",random(0,.65).toFixed(2)+"s");
+      chip.style.setProperty("--stress-period",random(1.7,3.2).toFixed(2)+"s");
+      chips.push(chip);
+    }
+    group.replaceChildren(...chips);
+    // Materialize the hidden state before the hover class triggers the outward transition.
+    if(chips.length)getComputedStyle(chips[0]).transform;
+  }
+  // Capture animated values before switching state, including the held-hover loop.
+  function closeCrackPaths(){return Array.from(closeButton.querySelectorAll(".crack-main,.crack-branch"));}
+  function freezeCloseCracks(){
+    const paths=closeCrackPaths(),frames=paths.map(path=>{const s=getComputedStyle(path);return [s.strokeDashoffset,s.strokeOpacity];});
+    paths.forEach((path,i)=>{path.style.strokeDashoffset=frames[i][0];path.style.strokeOpacity=frames[i][1];});
+    return paths;
+  }
+  function releaseCloseCracks(paths){
+    if(paths.length)getComputedStyle(paths[0]).strokeDashoffset;
+    paths.forEach(path=>{path.style.removeProperty("stroke-dashoffset");path.style.removeProperty("stroke-opacity");});
+  }
+  function captureCloseFrame(prefix){
+    const cross=closeButton.querySelector(".ios-close-cross"),pressure=closeButton.querySelector(".ios-close-pressure");
+    if(cross){const s=getComputedStyle(cross);cross.style.setProperty("--"+prefix+"-from",s.transform);cross.style.setProperty("--"+prefix+"-filter",s.filter);}
+    if(pressure){const s=getComputedStyle(pressure);pressure.style.setProperty("--"+prefix+"-pressure-from",s.transform);pressure.style.setProperty("--"+prefix+"-pressure-opacity",s.opacity);}
+  }
+  function freezeCloseChips(){
+    const chips=Array.from(closeButton.querySelectorAll(".glass-hover-chips>*"));
+    const frames=chips.map(chip=>{const s=getComputedStyle(chip);return [s.transform,s.opacity];});
+    chips.forEach((chip,i)=>{
+      chip.style.transform=frames[i][0];chip.style.opacity=frames[i][1];
+      chip.style.setProperty("--chip-burst-from",frames[i][0]);chip.style.setProperty("--chip-burst-opacity",frames[i][1]);
+    });
+    return chips;
+  }
+  function releaseCloseChips(chips){
+    if(chips.length)getComputedStyle(chips[0]).transform;
+    chips.forEach(chip=>{chip.style.removeProperty("transform");chip.style.removeProperty("opacity");});
+  }
+  // Start the two strikes once per pointer entry; CSS continues the stress loop after them.
+  closeButton.addEventListener("pointerenter",e=>{
+    if(e.pointerType==="touch"||closeReduced()||dialog.classList.contains("ios-closing"))return;
+    if(closeButton.classList.contains("ios-close-striking"))return;
+    const recovering=closeButton.classList.contains("ios-close-healing");
+    captureCloseFrame("strike");
+    const paths=closeCrackPaths();
+    paths.forEach(path=>path.style.setProperty("--crack-from",getComputedStyle(path).strokeDashoffset));
+    closeButton.classList.remove("ios-close-healing");
+    if(!recovering)scatterHoverChips();
+    closeButton.classList.add("ios-close-striking");
+  });
+  function healCloseGlass(){
+    if(!closeButton.classList.contains("ios-close-striking"))return;
+    captureCloseFrame("heal");
+    const paths=freezeCloseCracks(),chips=freezeCloseChips();
+    closeButton.classList.remove("ios-close-striking");
+    if((dialog.open||dialog.dataset.window==='open')&&!dialog.classList.contains("ios-closing")&&!closeReduced())closeButton.classList.add("ios-close-healing");
+    releaseCloseCracks(paths);releaseCloseChips(chips);
+  }
+  closeButton.addEventListener("pointerleave",healCloseGlass);
+  closeButton.addEventListener("pointercancel",healCloseGlass);
+  closeButton.addEventListener("animationend",e=>{
+    if(e.animationName==="ios-cross-heal")closeButton.classList.remove("ios-close-healing");
+  });
+
+iosCloseArt();const ids=[...closeButton.querySelectorAll('[id]')];for(const e of ids){const old=e.id,next='close-'+(++artSerial)+'-'+old;e.id=next;for(const n of closeButton.querySelectorAll('*'))for(const attr of [...n.attributes])if(attr.value.includes('url(#'+old+')'))n.setAttribute(attr.name,attr.value.replaceAll('url(#'+old+')','url(#'+next+')'))}
+let timer;closeButton.onclick=null;closeButton.addEventListener('click',()=>{if(host.classList.contains('ios-closing'))return;if(closeReduced()){finish();return}captureCloseFrame('burst');const paths=freezeCloseCracks(),chips=freezeCloseChips();closeButton.classList.remove('ios-close-striking','ios-close-healing');host.classList.add('ios-closing');releaseCloseCracks(paths);releaseCloseChips(chips);timer=setTimeout(()=>{host.classList.remove('ios-closing');closeButton.classList.remove('ios-close-striking','ios-close-healing');finish()},340)});host.addEventListener('close',()=>{clearTimeout(timer);host.classList.remove('ios-closing');closeButton.classList.remove('ios-close-striking','ios-close-healing')});}
+const glassPressAnimations=new WeakMap();
+function glassContactPoint(event,rect){
+ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+ return event.detail>0&&Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)
+  ?{x:clamp(event.clientX,rect.left,rect.right),y:clamp(event.clientY,rect.top,rect.bottom)}
+  :{x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+}
+document.addEventListener("click",event=>{
+ const action=event.target.closest?.(".flow-glass-action");
+ if(!action||action.matches(":disabled,[aria-disabled=true]")||event.button!==0||reduced.matches||document.body.classList.contains('mode-calm')||effectiveQuality==='low')return;
+ const rect=action.getBoundingClientRect();if(!rect.width||!rect.height)return;
+ const point=glassContactPoint(event,rect),x=point.x-rect.left,y=point.y-rect.top;
+ const previous=glassPressAnimations.get(action);if(previous){previous.motion.cancel();previous.layer.remove();}
+ const layer=document.createElement("span");layer.className="flow-contact-layer";layer.setAttribute("aria-hidden","true");
+ layer.style.setProperty("--contact-x",x+"px");layer.style.setProperty("--contact-y",y+"px");
+ layer.style.setProperty("--contact-size",2*Math.max(Math.hypot(x,y),Math.hypot(rect.width-x,y),Math.hypot(x,rect.height-y),Math.hypot(rect.width-x,rect.height-y))+"px");
+ action.prepend(layer);
+ const tilt=(x/rect.width-.5)*2;
+ const motion=action.animate([
+  {scale:".975",translate:"0 1px",offset:0},
+  {scale:".955 1.035",translate:(tilt*-1.5)+"px 1.4px",offset:.16},
+  {scale:"1.035 .985",translate:(tilt*1.1)+"px -1px",offset:.36},
+  {scale:".992 1.008",translate:(tilt*-.45)+"px .35px",offset:.62},
+  {scale:"1",translate:"0 0",offset:1}
+ ],{duration:510,easing:"cubic-bezier(.2,.7,.25,1)"});
+ const current={motion,layer};glassPressAnimations.set(action,current);
+ const cleanup=()=>{if(glassPressAnimations.get(action)===current){layer.remove();glassPressAnimations.delete(action);}};
+ layer.addEventListener("animationend",e=>{if(e.animationName==="flow-contact-life")cleanup();});
+ layer.addEventListener("animationcancel",cleanup);
+ window.dispatchEvent(new CustomEvent("catalog-glass-contact",{detail:point}));
+},{capture:true});
+
+
+
+
+function updateLabControls(kind){const common=['lens-size','lens-height','lens-radius','tint'],keys={tabs:['strength','bezel','frost'],jcm:['strength','bezel','frost','chroma','rim','sat'],arch:['bezel','ior','profile','thickness','scale-ratio','frost','spec','spec-sat','light-angle','inner-shadow','outer-shadow'],kube:['bezel','ior','profile','thickness','scale-ratio','frost','spec','spec-sat','light-angle'],blur:['frost']};for(const e of $$('.demo-controls input,.demo-controls select')){const label=e.closest('label');if(label)label.hidden=![...common,...keys[kind]].includes(e.id);const o=label?.querySelector('output');if(o)o.value=e.value}}
+for(const e of $$('.demo-controls input[type=range]')){const o=document.createElement('output');o.value=e.value;e.after(o);e.addEventListener('input',()=>o.value=e.value)}
+
+loadPreset(renderer.value);
+const links={tabs:'https://lgg.github.io/my-apps-recommendation/',jcm:'https://jcm-developer.github.io/liquid-glass-components/',arch:'https://liquidglass.archisvaze.com/',kube:'https://kube.io/blog/liquid-glass-css-svg/#magnifying-glass',blur:'https://kube.io/blog/liquid-glass-css-svg/'};
+function updateOriginal(){document.querySelector('#original-link').href=links[renderer.value]}
+renderer.addEventListener('change',updateOriginal);updateOriginal();$('#reset-optics').onclick=()=>{loadPreset(renderer.value,true);savePreset();schedule()};
+for(const el of $$('.demo-controls input,.demo-controls select'))el.addEventListener('input',savePreset);
+const webglLink=document.createElement('a');webglLink.className='chip glass';webglLink.href='https://liquidglass.archisvaze.com/webgl.html';webglLink.target='_blank';webglLink.rel='noopener';webglLink.textContent='WebGL original ↗';$('.lab-compare').append(webglLink);$('#lab-bg').onchange=()=>{const v=$('#lab-bg').value;lab.style.background=v==='colors'?'repeating-linear-gradient(110deg,#3b5376 0 65px,#d1bd8b 65px 130px,#1c2637 130px 195px,#8d576c 195px 260px)':v==='detail'?'repeating-linear-gradient(0deg,#1c202b 0 4px,#bbc9df 4px 5px)':''};
+for(const id of ['lens-size','lens-height','lens-radius'])$('#'+id).oninput=()=>{lens.style.width=$('#lens-size').value+'px';lens.style.height=$('#lens-height').value+'px';lens.style.borderRadius=$('#lens-radius').value+'px';schedule()};
+for(const e of $$('.ref-palette'))e.onchange=()=>e.closest('.slide').classList.toggle('reference-palette',e.checked);for(const e of $$('.ref-control'))e.onchange=()=>schedule();
+for(const host of $$('dialog.toc,.window')){const b=host.querySelector('[data-close-dialog],.close');if(!b)continue;host.classList.add('collection-dialog');host.dataset.platform='ios';b.classList.add('collection-close');installReferenceClose(host,b,()=>{if(host.tagName==='DIALOG')host.close();else if(host===fw){clearTimeout(fractureTimer);fw.dataset.window='closed';fw.inert=true;fractureStage.querySelector('[data-open]').focus()}else closeWindow()});if(host===fw){fw.querySelector('.fracture').hidden=true;b.addEventListener('pointerenter',()=>fstate('strike'));b.addEventListener('pointerleave',()=>fstate('heal'));b.addEventListener('click',()=>fstate('burst'));}}
+for(const b of $$('.glass-popover button,.segmented button,.window-row,.icon-button')){b.classList.add('flow-glass-action');}$$('dialog.toc,.glass-popover,.toc-list button,.window-row,.chip.glass,.platform-card.glass').forEach(el=>{el.dataset.optic='';obs.observe(el)});
+
+
+const layerStage=$('#layer-stage'),liveCanvas=document.createElement('canvas');liveCanvas.className='live-optical-mesh';liveCanvas.setAttribute('aria-hidden','true');layerStage.prepend(liveCanvas);
+let layerMotionFrame=0,layerContact=null;const liveLayerBuffer=document.createElement('canvas');
+function drawLiveLayer(){if(!layerStage.getClientRects().length)return;const w=layerStage.clientWidth,h=layerStage.clientHeight;if(!w||!h)return;const ratio=Math.min(devicePixelRatio||1,effectiveQuality==='high'?2:1);if(liveCanvas.width!==Math.round(w*ratio)||liveCanvas.height!==Math.round(h*ratio)){liveCanvas.width=Math.round(w*ratio);liveCanvas.height=Math.round(h*ratio)}const ctx=liveCanvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);const rect=layerStage.getBoundingClientRect(),enabled=renderer.value==='tabs'&&material.value==='glass'&&effectiveQuality!=='low'&&!transparent.matches;layerStage.classList.toggle('live-optics',enabled);const surfaces=enabled?[...layerStage.querySelectorAll('.layer-panel,.segmented,.indicator,.layer-grid .glass')].map(e=>{const b=e.getBoundingClientRect(),depth=e.matches('.indicator')?1:0,sel=e.matches('.indicator'),rad=Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius)||0,b.width/2,b.height/2);return {x:b.left-rect.left,y:b.top-rect.top,w:b.width,h:b.height,radius:rad,bevel:Math.max(1,Math.min(sel?22:26,b.width*.46,b.height*.46)),strength:sel?30:22,magnify:sel?.19:.12,depth}}).sort((a,b)=>a.depth-b.depth):[];const t=layerContact?(performance.now()-layerContact.at)/650:1;
+ctx.strokeStyle='#c1d0e64d';ctx.lineWidth=.85;function line(points){ctx.beginPath();for(let i=0;i<points.length;i++){let p=points[i];if(t<1&&layerContact){const dx=p.x-layerContact.x,dy=p.y-layerContact.y,d=Math.hypot(dx,dy),force=Math.exp(-Math.pow((d-220*t)/35,2))*(1-t)*9;if(d)p={x:p.x+dx/d*force,y:p.y+dy/d*force}}const q=catalogGlassPoint(p.x,p.y,surfaces);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}ctx.stroke()}for(let y=10;y<h;y+=24){const p=[];for(let x=0;x<w;x+=4)p.push({x,y:y+7*Math.sin(x/90+y/60)});line(p)}for(let x=10;x<w;x+=28){const p=[];for(let y=0;y<h;y+=4)p.push({x:x+6*Math.sin(y/75+x/80),y});line(p)}
+if(enabled){const off=liveLayerBuffer;if(off.width!==liveCanvas.width||off.height!==liveCanvas.height){off.width=liveCanvas.width;off.height=liveCanvas.height}const oc=off.getContext('2d');oc.clearRect(0,0,off.width,off.height);oc.drawImage(liveCanvas,0,0);for(const d of [0,1]){ctx.save();ctx.beginPath();for(const q of surfaces.filter(v=>v.depth===d))ctx.roundRect(q.x,q.y,q.w,q.h,q.radius);ctx.clip();ctx.clearRect(0,0,w,h);ctx.filter='blur('+(catalogGlassBlur[d]*ratio)+'px)';ctx.drawImage(off,0,0,w,h);ctx.restore()}}
+layerStage.dataset.opticalSurfaces=String(surfaces.length);if(t<1||layerStage.getAnimations({subtree:true}).some(a=>a.playState==='running'&&a.effect?.target?.classList.contains('indicator'))){if(!layerMotionFrame)layerMotionFrame=requestAnimationFrame(()=>{layerMotionFrame=0;if(!document.hidden)drawLiveLayer()})}else layerContact=null}
+window.addEventListener('catalog-glass-contact',e=>{if(layerStage.getClientRects().length){const r=layerStage.getBoundingClientRect();layerContact={x:e.detail.x-r.left,y:e.detail.y-r.top,at:performance.now()};drawLiveLayer()}});
+$('#segments').addEventListener('click',()=>{if(!layerMotionFrame)layerMotionFrame=requestAnimationFrame(()=>{layerMotionFrame=0;drawLiveLayer()})});
 
 settings();byHash();
 slides.forEach((s,i)=>{const label=s.querySelector('.eyebrow');label.textContent=String(i+1).padStart(2,'0')+' / '+label.textContent.replace(/^\d+\s*\/\s*/,'')});
