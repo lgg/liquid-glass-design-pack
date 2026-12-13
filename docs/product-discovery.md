@@ -13,6 +13,10 @@ Status: collecting materials; interview not started.
 
 Use `grill-with-docs`, `grilling` and `domain-modeling`. Work in rounds of 2–3 related, currently unblocked questions, with a recommended answer for each. Research facts independently; record settled decisions as they are made and do not reopen them without new evidence or user request. Keep tentative ideas separate from decisions. After shared understanding is confirmed, use `to-spec`, then `to-tickets` for approved work.
 
+## Reference collection
+
+- [001 — JCM Liquid Glass Components](references/001-jcm-liquid-glass-components.md): selected optical refraction and live material tuning reference only. Component designs remain unapproved; dock/sidebar disliked, toolbar needs separate review.
+
 ## Open topics
 
 - Incoming reference materials and existing implementation inventory.
