@@ -36,3 +36,7 @@ Use release v0.2.1 or later for review; v0.2.0 had an initialization defect in n
 ## Review v0.4.0
 
 [Live guide](https://lgg.github.io/liquid-glass-design-pack/) · [Optical audit](docs/audits/reference-fidelity-v0.4.0.md) · [Release](https://github.com/lgg/liquid-glass-design-pack/releases/tag/v0.4.0). Original MIT JCM and Archisvaze maps/filter chains, separate presets, measured Kube reconstruction, shared original Recommended close controller. Not full reference parity. Licenses: third-party/jcm-liquid-glass and third-party/archisvaze-liquid-glass; included in HTML.
+
+## Review v0.5.0
+
+[Open guide](https://lgg.github.io/liquid-glass-design-pack/) · [Audit](docs/audits/visual-regression-v0.5.0.md) · [Release](https://github.com/lgg/liquid-glass-design-pack/releases/tag/v0.5.0). Fixes shell/modal/controls regressions and retains verified optical maps. User acceptance remains pending.

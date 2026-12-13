@@ -53,3 +53,7 @@ User rejected v0.2.1 visual quality. Approved Recommended Apps main screen/iOS c
 ## Optical recovery v0.4.0
 
 [Browser/source audit](audits/reference-fidelity-v0.4.0.md) records exact original JCM and Archisvaze SVG map recovery, measured independent Kube reconstruction, original Recommended close/contact code and remaining gaps. Issue #2 remains open; #1 stays user acceptance.
+
+## Visual regression v0.5.0
+
+User feedback and remediation tracked in [#3](https://github.com/lgg/liquid-glass-design-pack/issues/3). [Audit](audits/visual-regression-v0.5.0.md). Stable backgrounds, frameless icon art and close controls, exact reference-first behavior, and no layout shifts are explicit acceptance gates. Keep #1 and #2 open.
