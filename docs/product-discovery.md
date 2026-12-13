@@ -1,6 +1,6 @@
 # Product discovery
 
-Status: collecting materials; interview not started.
+Status: interactive design guide review prototype in progress; component-by-component discovery and final approvals pending.
 
 ## User-stated goals
 
@@ -22,6 +22,16 @@ Use `grill-with-docs`, `grilling` and `domain-modeling`. Work in rounds of 2–3
 - [003 — Archisvaze optical glass](references/003-archisvaze-optical-glass.md): selected alternate optical model and extended parameter lab, SVG and WebGL to compare.
 
 - [004 — Kube](references/004-kube-liquid-glass.md): magnifier, switch and especially slider are strong references; search expansion partially selected, music player rejected; joint review of all visual demos pending.
+
+- [005 — My Apps Recommendation / Recommended Tabs](references/005-my-apps-recommendation.md): primary internal reference for semantic icons, ordered optics, environmental reactions and fracture/healing.
+
+## Agreed sequence
+
+1. Interactive fullscreen HTML guide with live examples, global renderer/material/motion controls and slide-specific review. Review and iterate before production implementation.
+2. Separate exhaustive component catalog: individual demos, approved and unapproved views, precise state/variant acceptance.
+3. Separate clickable application prototypes, selected later.
+
+Material (glass or solid) is independent from motion intensity (living or calm). Calm retains feedback. Review neighboring layer response, icon lifecycle, windows and source-specific controls. Record reference decisions neutrally. See [review issue #1](https://github.com/lgg/liquid-glass-design-pack/issues/1).
 
 ## Open topics
 

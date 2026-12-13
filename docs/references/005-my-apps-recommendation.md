@@ -1,0 +1,10 @@
+# Reference 005 — My Apps Recommendation / Recommended Tabs
+
+Primary internal reference per user direction. Inspected repository `lgg/my-apps-recommendation` at master fc14e11f4d3c365c7bdcf8cf21880eb1d6476f0d. The guessed names my-recommended-tabs and my-recommended-apps did not resolve; this is the repository whose implementation matches the requested effects. No claim that every source effect has been individually approved.
+
+- [app.js](https://github.com/lgg/my-apps-recommendation/blob/fc14e11f4d3c365c7bdcf8cf21880eb1d6476f0d/app.js#L282-L385): ordered rounded-shape optical geometry, parent before child, smooth edge displacement with bounded magnification, path subdivision, geometry observers, reduced preferences. Scene redraws local art rather than pretending to refract arbitrary DOM.
+- [app.js fractures](https://github.com/lgg/my-apps-recommendation/blob/fc14e11f4d3c365c7bdcf8cf21880eb1d6476f0d/app.js#L856-L1122): staged procedural fractures and healing, bounded impact response, cancellation.
+- [style.css](https://github.com/lgg/my-apps-recommendation/blob/fc14e11f4d3c365c7bdcf8cf21880eb1d6476f0d/style.css): localized cursor highlights, sweep and press feedback, semantic layered icon animations (preview, copy, JSON, subscribe, manager glyphs), reduced motion.
+- [collections.js](https://github.com/lgg/my-apps-recommendation/blob/fc14e11f4d3c365c7bdcf8cf21880eb1d6476f0d/collections.js#L243-L366) and [collections.css](https://github.com/lgg/my-apps-recommendation/blob/fc14e11f4d3c365c7bdcf8cf21880eb1d6476f0d/collections.css#L327-L557): close-button two-strike timeline, held tension, small randomized chips, captured animated values, healing, close burst, reduced motion.
+
+Review guide 0.1 is an original lightweight prototype inspired by those mechanisms. It provides ordered vector geometry and separate SVG field adapters; not a direct port of the ambient mesh, complete icon artwork or fracture state machine. Layered arbitrary DOM, renderer parity, real browser performance, source-level approval mapping and full state coverage remain acceptance items.
