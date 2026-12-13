@@ -1,0 +1,23 @@
+# Product discovery
+
+Status: collecting materials; interview not started.
+
+## User-stated goals
+
+- Centralize and maintain existing Liquid Glass work for reuse across projects.
+- Publish an interactive site from `master` via GitHub Pages with automatic deployment.
+- Provide an individually reviewable catalog of interactive elements, with separate tabs for approved and unapproved elements during development.
+- Provide several clickable application-screen prototypes; select source applications and screens during discovery.
+
+## Discovery workflow
+
+Use `grill-with-docs`, `grilling` and `domain-modeling`. Work in rounds of 2–3 related, currently unblocked questions, with a recommended answer for each. Research facts independently; record settled decisions as they are made and do not reopen them without new evidence or user request. Keep tentative ideas separate from decisions. After shared understanding is confirmed, use `to-spec`, then `to-tickets` for approved work.
+
+## Open topics
+
+- Incoming reference materials and existing implementation inventory.
+- Material behavior, component taxonomy, states and visual approval criteria.
+- Catalog, prototype and review workflows.
+- Technology, distribution, browser compatibility, performance and deployment details.
+
+No framework, visual implementation, component approval, license for project code, or prototype selection has been decided. GitHub Pages is a stated goal, not an already deployed site.
