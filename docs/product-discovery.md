@@ -1,6 +1,6 @@
 # Product discovery
 
-Status: interactive design guide review prototype in progress; component-by-component discovery and final approvals pending.
+Status: interactive design guide review v0.3.0; visual reference recovery completed for review; component-by-component discovery and final approvals pending.
 
 ## User-stated goals
 
@@ -45,3 +45,7 @@ Material (glass or solid) is independent from motion intensity (living or calm).
 - Technology, distribution, browser compatibility, performance and deployment details.
 
 No framework, visual implementation, component approval, license for project code, or prototype selection has been decided. GitHub Pages is a stated goal, not an already deployed site.
+
+## Visual recovery v0.3.0
+
+User rejected v0.2.1 visual quality. Approved Recommended Apps main screen/iOS collection are the primary visual source; Kube Switch and Slider are explicit high-priority geometry and interaction targets. See [visual audit](audits/visual-recovery-v0.3.0.md) for all 19 screens, corrections and test boundaries. No new component acceptance assumed.

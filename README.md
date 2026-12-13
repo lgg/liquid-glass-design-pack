@@ -28,3 +28,7 @@ Renderer selection is experimental: Recommended-inspired geometry, JCM-inspired 
 [Design manifesto](docs/design-manifesto.md) — cross-platform visual language, event-driven living UI, calm mode, resource budgets, scenario coverage and future integration rules. v0.2.1 adds platform concepts, simulated app events, quiet heartbeat, actual quality profiles, frame timing, local drag/drop and feedback examples. These are review prototypes, not native apps or production SDK.
 
 Use release v0.2.1 or later for review; v0.2.0 had an initialization defect in new interactive scenarios and is superseded.
+
+## Review v0.3.0
+
+[Open the guide](https://lgg.github.io/liquid-glass-design-pack/) · [Visual audit and corrections](docs/audits/visual-recovery-v0.3.0.md) · [Release](https://github.com/lgg/liquid-glass-design-pack/releases/tag/v0.3.0). v0.3.0 supersedes v0.2.1 for visual review. The visual references and acceptance boundaries are unchanged.

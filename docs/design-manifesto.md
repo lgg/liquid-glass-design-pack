@@ -35,3 +35,7 @@ Windows, macOS, iOS/iPadOS, Android, Web. Сохранять общий визу
 
 ## 8. Приёмка текущей версии
 v0.2.1 — концептуальные интерактивные демки, не production renderer. Платформы — визуальные варианты, события — явная симуляция. Auto — эвристика, frame timing — измерение в браузере, не аппаратный benchmark. Нативные приложения, WebGL, точные оригинальные рендереры, межслойная DOM-композиция, полноценная каталогизация, переносимый SDK и реальные интеграции ещё не завершены. Не считать пользователем утверждённым до комментариев и Grill. [Общая задача #1](https://github.com/lgg/liquid-glass-design-pack/issues/1).
+
+## Visual review correction (v0.3.0)
+
+The guide itself must embody the design system: navigation, popovers, contents, notes, controls and interaction states must use the same material and artwork language. Use the already approved internal screen references and exact external component targets rather than generic approximations; verify in the browser. [Audit and corrections](audits/visual-recovery-v0.3.0.md).

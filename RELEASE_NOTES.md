@@ -1,5 +1,5 @@
-# v0.2.1 — Next-generation interface review
+# v0.3.0 — Visual reference recovery
 
-Supersedes v0.2.0: fixes event listener initialization for new examples. 19 interactive slides, five platform concepts, simulated app events, quiet heartbeat, actual graphics quality tiers, on-demand frame timing, local drag/drop, feedback and reusable system vision. See docs/design-manifesto.md.
+Reworks all 19 guide screens and global navigation in the visual language of Recommended Apps. Reuses pinned original artwork/animations, glass popovers and contents, source-based fracture network, and independently recreates Kube-inspired Switch and Slider geometry and active lens states. Browser MCP audit and validation details: docs/audits/visual-recovery-v0.3.0.md.
 
-Browser smoke check of all 19 slides, platform switches, simulated service transitions, heartbeat, quality profiles, file drop and error/retry completed in Chromium. Frame timing completion, mobile/other-browser acceptance, optical quality and production performance remain open. No production SDK, native apps, exact renderer ports or final user approval.
+This is a review release, not final component acceptance or an exact renderer port. All prior reference decisions remain intact.
