@@ -19,6 +19,10 @@ Use `grill-with-docs`, `grilling` and `domain-modeling`. Work in rounds of 2–3
 
 - [002 — Prabin Pebam catalog coverage](references/002-prabinpebam-catalog-coverage.md): comprehensive catalog and individual previews only; candidate inventory for review. Explicitly reject source styling, optics and component behavior.
 
+- [003 — Archisvaze optical glass](references/003-archisvaze-optical-glass.md): selected alternate optical model and extended parameter lab, SVG and WebGL to compare.
+
+- [004 — Kube](references/004-kube-liquid-glass.md): magnifier, switch and especially slider are strong references; search expansion partially selected, music player rejected; joint review of all visual demos pending.
+
 ## Open topics
 
 - Incoming reference materials and existing implementation inventory.
