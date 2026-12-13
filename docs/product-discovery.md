@@ -33,6 +33,10 @@ Use `grill-with-docs`, `grilling` and `domain-modeling`. Work in rounds of 2–3
 
 Material (glass or solid) is independent from motion intensity (living or calm). Calm retains feedback. Review neighboring layer response, icon lifecycle, windows and source-specific controls. Record reference decisions neutrally. See [review issue #1](https://github.com/lgg/liquid-glass-design-pack/issues/1).
 
+## Design manifesto and review 0.2
+
+[Design manifesto](design-manifesto.md) captures cross-platform intent, independent material/motion, event-driven living UI, subtle confirmed heartbeat, performance profiles, complete scenario coverage and portable integration. User requested a one-shot review version before further grilling; all implementation details and component acceptance remain open. The guide adds platform mockups, simulated app-event states, adaptive quality and scenario demonstrations.
+
 ## Open topics
 
 - Incoming reference materials and existing implementation inventory.

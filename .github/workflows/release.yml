@@ -1,0 +1,26 @@
+name: Publish review release
+on:
+  push:
+    branches: [master]
+    paths: [VERSION]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish versioned HTML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          version=$(cat VERSION)
+          tag="v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite immutable review"
+            exit 0
+          fi
+          cp index.html "liquid-glass-design-guide-$version.html"
+          sha256sum "liquid-glass-design-guide-$version.html" > SHA256SUMS.txt
+          gh release create "$tag" --target "$GITHUB_SHA" --title "Liquid Glass Design Guide $version" --notes-file RELEASE_NOTES.md "liquid-glass-design-guide-$version.html" SHA256SUMS.txt
