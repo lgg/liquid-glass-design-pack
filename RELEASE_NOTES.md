@@ -1,3 +1,3 @@
-# v0.5.0 — Visual regression recovery
+# v0.6.0 — Screen 01 redesign
 
-Stable backgrounds, aligned header, source-derived iOS modal shell and frameless close glyphs, no horizontal dialog scroll, restored Copy/JSON styling, stable Switch/Slider geometry, semantic event/heartbeat states, anchored feedback and review actions. Original JCM/Archisvaze map fingerprints retained. See docs/audits/visual-regression-v0.5.0.md. Review release; #2 and #3 remain open.
+Pure black/white page canvas, integrated settings toolbar, rewritten introduction, interactive workspace simulation with progress, notifications and movable optical lens, original reference-inspired CTA. Screen 01 review only; other screens and optical fidelity backlog remain open.

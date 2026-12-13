@@ -57,3 +57,7 @@ User rejected v0.2.1 visual quality. Approved Recommended Apps main screen/iOS c
 ## Visual regression v0.5.0
 
 User feedback and remediation tracked in [#3](https://github.com/lgg/liquid-glass-design-pack/issues/3). [Audit](audits/visual-regression-v0.5.0.md). Stable backgrounds, frameless icon art and close controls, exact reference-first behavior, and no layout shifts are explicit acceptance gates. Keep #1 and #2 open.
+
+## Screen-by-screen review: 01
+
+[Screen 01 changes and verification](audits/screen-01-v0.6.0.md). Global page canvas must be pure #000000 / #FFFFFF, no unsolicited ambient light. Review screen 01 before redesigning subsequent screens.

@@ -40,3 +40,7 @@ Use release v0.2.1 or later for review; v0.2.0 had an initialization defect in n
 ## Review v0.5.0
 
 [Open guide](https://lgg.github.io/liquid-glass-design-pack/) · [Audit](docs/audits/visual-regression-v0.5.0.md) · [Release](https://github.com/lgg/liquid-glass-design-pack/releases/tag/v0.5.0). Fixes shell/modal/controls regressions and retains verified optical maps. User acceptance remains pending.
+
+## Review v0.6.0
+
+[Live guide](https://lgg.github.io/liquid-glass-design-pack/) · [Screen 01 review](docs/audits/screen-01-v0.6.0.md). Intro redesigned for sequential user review.
