@@ -4,7 +4,7 @@ A central home for reusable Liquid Glass materials, components, motion, interact
 
 ## Project status
 
-Product discovery / design review. The interactive guide v0.2 is a review prototype, not an approved component library.
+Product discovery / design review. The interactive guide v0.2.1 is a review prototype, not an approved component library.
 
 ## Intended experience
 
@@ -25,4 +25,6 @@ Renderer selection is experimental: Recommended-inspired geometry, JCM-inspired 
 
 ## Vision and adoption
 
-[Design manifesto](docs/design-manifesto.md) — cross-platform visual language, event-driven living UI, calm mode, resource budgets, scenario coverage and future integration rules. v0.2 adds platform concepts, simulated app events, quiet heartbeat, actual quality profiles, frame timing, local drag/drop and feedback examples. These are review prototypes, not native apps or production SDK.
+[Design manifesto](docs/design-manifesto.md) — cross-platform visual language, event-driven living UI, calm mode, resource budgets, scenario coverage and future integration rules. v0.2.1 adds platform concepts, simulated app events, quiet heartbeat, actual quality profiles, frame timing, local drag/drop and feedback examples. These are review prototypes, not native apps or production SDK.
+
+Use release v0.2.1 or later for review; v0.2.0 had an initialization defect in new interactive scenarios and is superseded.
